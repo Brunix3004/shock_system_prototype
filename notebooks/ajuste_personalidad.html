@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SHOCK_SYSTEM - Personalidad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121317;
+            color: #e3e2e7;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1b1f;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #444933;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 z-50 bg-background border-b border-outline-variant/20 fixed top-0">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="bolt">bolt</span>
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed">SHOCK_SYSTEM</h1>
+</div>
+<button class="active:scale-95 duration-75 text-on-surface-variant hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile max-w-lg mx-auto w-full">
+<header class="mb-8">
+<h2 class="text-headline-lg font-headline-lg mb-2">Configura a tu Asistente.</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Define el nivel de fricción psicológica que necesitas para dejar de procrastinar.</p>
+</header>
+<form class="space-y-6">
+<!-- Dropdown Section -->
+<div class="space-y-3">
+<label class="text-label-lg font-label-lg text-primary-fixed block uppercase tracking-widest">Tono de IA</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-low border border-outline-variant/30 text-on-surface p-4 appearance-none rounded-none focus:border-primary-fixed focus:ring-0 transition-all cursor-pointer">
+<option value="pasivo-agresivo">Pasivo-Agresivo</option>
+<option value="madre-decepcionada">Madre Decepcionada</option>
+<option value="sargento-despiadado">Sargento Despiadado</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-primary-fixed">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant italic">El tono seleccionado afectará a todas las notificaciones y diálogos de interrupción.</p>
+</div>
+<!-- Visual Separator -->
+<hr class="border-outline-variant/10 my-4">
+<!-- Toggles Section -->
+<div class="space-y-4">
+<label class="text-label-lg font-label-lg text-primary-fixed block uppercase tracking-widest">Protocolos de Castigo</label>
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant/10 active:scale-[0.98] transition-transform">
+<div class="flex flex-col">
+<span class="text-body-md font-bold text-on-surface">Activar vibración de choque</span>
+<span class="text-body-sm text-on-surface-variant">Sincroniza con el hardware wearable.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant/10 active:scale-[0.98] transition-transform">
+<div class="flex flex-col">
+<span class="text-body-md font-bold text-on-surface">Sonidos molestos de alerta</span>
+<span class="text-body-sm text-on-surface-variant">Frecuencias agudas al detectar ocio.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</label>
+</div>
+</div>
+<!-- Image/Moodboard Card -->
+<div class="relative h-48 w-full mt-8 overflow-hidden rounded-xl border border-primary-fixed/20">
+<img alt="AI Personality" class="w-full h-full object-cover grayscale opacity-50 hover:grayscale-0 transition-all duration-700" data-alt="A cinematic, high-contrast close-up of a futuristic AI interface glowing with intense Volt Yellow neon lines against a deep black industrial background. The scene is filled with data streams and sharp geometric patterns that evoke a sense of high-voltage discipline and technical precision. The lighting is dramatic, casting sharp shadows, reflecting the aggressive but professional tone of the Friction Therapy philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu97xK3qpZw2RGqoNsYHH26xsiDlDtDkiX84UIin6EIhyLeDZxpQ4CcQt7ajkJ6lfad0AHjNEejF7YbxC6w0fjoo65IIYW_ATxwGjRLlbm7vyawQ1GdQhiPvunN77iVP62egvxgvecaWDMsbFarJWV6WJ16pge6XdmgcasoEs9-YthlqfBJIMkEcYhaqAwNp1D2cZauMK6XGSX7XBBoQBOCF8qmjUHQj4DNoC4co_MN5DOL1ryBhMlQkVkE9mtXiwMDOCKDAH04A8">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="text-label-md font-label-md text-primary-fixed bg-black/80 px-2 py-1 border border-primary-fixed/30">CURRENT_PERSONALITY_CORE</span>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-8">
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-4 font-headline-md text-headline-md rounded-none active:scale-95 transition-all shadow-[4px_4px_0px_0px_rgba(195,244,0,0.3)] hover:shadow-none hover:translate-x-1 hover:translate-y-1" type="submit">
+                    Guardar configuración
+                </button>
+</div>
+</form>
+<!-- Danger Zone Link -->
+<div class="mt-12 text-center">
+<button class="text-on-error font-label-lg hover:underline opacity-60 hover:opacity-100 transition-opacity uppercase tracking-widest">
+                Reiniciar red neuronal
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<div class="premium-promo-footer fixed bottom-20 left-0 w-full px-margin-mobile z-40">
+  <div class="bg-surface-container-high border border-primary-fixed/30 p-4 flex items-center justify-between gap-4 shadow-[0_0_20px_rgba(195,244,0,0.1)]">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary-fixed animate-pulse">bolt</span>
+      <p class="text-label-lg font-label-lg text-on-surface uppercase tracking-tight">
+        CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL MODO HARDCORE
+      </p>
+    </div>
+    <button class="flex-shrink-0 bg-primary-fixed text-on-primary-fixed px-4 py-2 text-label-md font-label-md hover:bg-white transition-colors">
+      MEJORAR
+    </button>
+  </div>
+</div><nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-4 pt-2 bg-surface-container-lowest border-t border-outline-variant/20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-all active:scale-90 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-label-md font-label-md mt-1">DASHBOARD</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-all active:scale-90 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="text-label-md font-label-md mt-1">FOCUS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-all active:scale-90 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="lock_open">lock_open</span>
+<span class="text-label-md font-label-md mt-1">TASKS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-all active:scale-90 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md mt-1">STATS</span>
+</a>
+</nav>
+<!-- Interactive Layer Script -->
+<script>
+        // Simple micro-interaction for the "Guardar" button
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "CONFIGURACIÓN_ACTUALIZADA";
+            btn.classList.add('bg-white', 'text-black');
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('bg-white', 'text-black');
+            }, 2000);
+
+            // Redirect back to previous screen (or dashboard fallback) after 3 seconds
+            setTimeout(() => {
+                goBackOrDashboard();
+            }, 3000);
+        });
+
+        // Toggle visual feedback
+        const toggles = document.querySelectorAll('input[type="checkbox"]');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parent = this.closest('div.active\\:scale-\\[0\\.98\\]');
+                if (this.checked) {
+                    parent.classList.add('border-primary-fixed/40');
+                } else {
+                    parent.classList.remove('border-primary-fixed/40');
+                }
+            });
+        });
+    </script>
+
+
+</body></html>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+                document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+            }
+        } catch(e) {}
+    });
+    
+    function goBackOrDashboard(){
+        try {
+            if (history.length > 1) { history.back(); return; }
+            const stored = sessionStorage.getItem('returnTo') || sessionStorage.getItem('return_to') || sessionStorage.getItem('returnUrl') || sessionStorage.getItem('return');
+            if (stored) { try { sessionStorage.removeItem('returnTo'); sessionStorage.removeItem('return_to'); sessionStorage.removeItem('returnUrl'); sessionStorage.removeItem('return'); } catch(e){} window.location.href = stored; return; }
+            if (document.referrer && document.referrer !== location.href) { window.location.href = document.referrer; return; }
+        } catch(e) {}
+        window.location.href = 'dashboard.html';
+    }
+    </script>

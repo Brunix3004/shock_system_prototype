@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121317;
+            color: #e3e2e7;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .radio-card:checked + label {
+            border-color: #c3f400;
+            background-color: rgba(195, 244, 0, 0.05);
+        }
+        .radio-card:checked + label .radio-circle {
+            background-color: #c3f400;
+            border-color: #c3f400;
+        }
+        .radio-card:checked + label .radio-inner {
+            opacity: 1;
+        }
+        /* Custom scrollbar for focus style */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #121317; }
+        ::-webkit-scrollbar-thumb { background: #444933; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#161e00",
+                      "surface-container-highest": "#343539",
+                      "inverse-surface": "#e3e2e7",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-bright": "#38393d",
+                      "on-tertiary-fixed": "#410001",
+                      "on-surface-variant": "#c4c9ac",
+                      "secondary-fixed": "#e5e2e1",
+                      "surface-container-low": "#1a1b1f",
+                      "surface-dim": "#121317",
+                      "primary-fixed-dim": "#abd600",
+                      "primary-fixed": "#c3f400",
+                      "outline": "#8e9379",
+                      "on-secondary-container": "#b7b5b4",
+                      "tertiary": "#ffffff",
+                      "on-background": "#e3e2e7",
+                      "background": "#121317",
+                      "on-secondary": "#313030",
+                      "surface-container-high": "#292a2e",
+                      "surface-variant": "#343539",
+                      "on-primary-container": "#556d00",
+                      "secondary": "#c8c6c5",
+                      "on-primary": "#283500",
+                      "on-error": "#690005",
+                      "tertiary-fixed-dim": "#ffb4aa",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "surface-container-lowest": "#0d0e12",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "error": "#ffb4ab",
+                      "outline-variant": "#444933",
+                      "surface": "#121317",
+                      "primary": "#ffffff",
+                      "inverse-on-surface": "#2f3034",
+                      "on-tertiary-container": "#ca0a0f",
+                      "tertiary-fixed": "#ffdad5",
+                      "primary-container": "#c3f400",
+                      "surface-container": "#1e1f23",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#474746",
+                      "on-tertiary-fixed-variant": "#930005",
+                      "inverse-primary": "#506600",
+                      "secondary-container": "#474746",
+                      "on-tertiary": "#690003",
+                      "tertiary-container": "#ffdad5",
+                      "surface-tint": "#abd600",
+                      "on-surface": "#e3e2e7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max-width": "1200px",
+                      "unit": "8px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Anchor (Suppressed in Onboarding as per task, but keeping Brand Identity via minimal logo) -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 z-50 border-b border-outline-variant/20 bg-background">
+<div class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed">SHOCK_SYSTEM</div>
+<div class="text-on-surface-variant font-label-lg flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+            PAIN_CONFIG
+        </div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile py-12">
+<!-- Content Container -->
+<div class="w-full max-w-[480px] space-y-8">
+<!-- Headline Section -->
+<div class="space-y-4">
+<div class="inline-block px-3 py-1 bg-outline-variant/20 border border-outline-variant/30 rounded-none">
+<span class="text-label-md font-label-md text-primary-fixed uppercase tracking-widest">Protocolo: Extracción de Miedos</span>
+</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-background tracking-tight">
+                    ¿Cuál es tu mayor miedo académico?
+                </h1>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                    Necesitamos saber qué te duele para recordártelo cuando intentes procrastinar. El sistema usará esto como palanca de presión.
+                </p>
+</div>
+<!-- Pain Selection Grid -->
+<form class="space-y-4" id="pain-form">
+<div class="relative">
+<input checked="" class="peer radio-card absolute opacity-0" id="fear_1" name="fear" type="radio" value="money">
+<label class="flex items-center p-6 bg-surface-container-low border border-outline-variant/20 rounded-none cursor-pointer transition-all duration-200 hover:border-primary-fixed/50 group" for="fear_1">
+<div class="flex-grow">
+<h3 class="text-body-lg font-bold text-on-background group-hover:text-primary-fixed transition-colors">Jalar el ciclo y perder dinero.</h3>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mt-1">Impacto Financiero: Crítico</p>
+</div>
+<div class="radio-circle w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-all">
+<div class="radio-inner w-3 h-3 rounded-full bg-on-primary-fixed opacity-0 transition-opacity"></div>
+</div>
+</label>
+</div>
+<div class="relative">
+<input class="peer radio-card absolute opacity-0" id="fear_2" name="fear" type="radio" value="family">
+<label class="flex items-center p-6 bg-surface-container-low border border-outline-variant/20 rounded-none cursor-pointer transition-all duration-200 hover:border-primary-fixed/50 group" for="fear_2">
+<div class="flex-grow">
+<h3 class="text-body-lg font-bold text-on-background group-hover:text-primary-fixed transition-colors">Decepcionar a mi familia.</h3>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mt-1">Impacto Social: Elevado</p>
+</div>
+<div class="radio-circle w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-all">
+<div class="radio-inner w-3 h-3 rounded-full bg-on-primary-fixed opacity-0 transition-opacity"></div>
+</div>
+</label>
+</div>
+<div class="relative">
+<input class="peer radio-card absolute opacity-0" id="fear_3" name="fear" type="radio" value="friends">
+<label class="flex items-center p-6 bg-surface-container-low border border-outline-variant/20 rounded-none cursor-pointer transition-all duration-200 hover:border-primary-fixed/50 group" for="fear_3">
+<div class="flex-grow">
+<h3 class="text-body-lg font-bold text-on-background group-hover:text-primary-fixed transition-colors">Ver a mis amigos graduarse antes que yo.</h3>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mt-1">Fricción de Estatus: Severa</p>
+</div>
+<div class="radio-circle w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-all">
+<div class="radio-inner w-3 h-3 rounded-full bg-on-primary-fixed opacity-0 transition-opacity"></div>
+</div>
+</label>
+</div>
+</form>
+<!-- Action Button -->
+<div class="pt-4">
+<button class="group relative w-full py-4 bg-primary-fixed text-on-primary-fixed font-headline-md text-headline-md flex items-center justify-center gap-2 transition-all active:scale-95" onclick="handleSubmit()">
+                    <a href="permisos.html">Siguiente</a>
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+<!-- Brutalist Shadow Overlay -->
+<div class="absolute -bottom-1 -right-1 w-full h-full border-b-2 border-r-2 border-primary-fixed/30 -z-10 group-hover:-bottom-2 group-hover:-right-2 transition-all"></div>
+</button>
+<p class="text-center text-label-md font-label-md text-on-surface-variant mt-6 uppercase tracking-tighter opacity-50">
+                    Al continuar, autorizas al SHOCK_SYSTEM a usar esta información para fines de refuerzo psicológico.
+                </p>
+</div>
+</div>
+</main><footer class="premium-promo-footer w-full py-8 border-t border-outline-variant/20 bg-surface-container-lowest mt-auto relative overflow-hidden">
+  <div class="max-w-[480px] mx-auto px-margin-mobile flex flex-col items-center gap-4 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed/10 border border-primary-fixed/30 rounded-none">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">workspace_premium</span>
+      <span class="text-label-md font-label-md text-primary-fixed uppercase tracking-widest">Status: Gratuito</span>
+    </div>
+    <p class="text-label-lg font-label-lg text-primary-fixed tracking-tight">
+      CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL MODO HARDCORE
+    </p>
+    <button class="px-6 py-2 border-2 border-primary-fixed text-primary-fixed font-label-lg uppercase transition-all hover:bg-primary-fixed hover:text-on-primary-fixed active:scale-95">
+      <a href="hacerte_premium.html">Mejorar Ahora</a>
+    </button>
+  </div>
+  <!-- Decorative background line -->
+  <div class="absolute top-0 right-0 w-32 h-full bg-primary-fixed/5 -skew-x-12 translate-x-16 pointer-events-none"></div>
+</footer>
+<!-- Visual Background Element (Industrial Minimalist) -->
+<div class="fixed bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-primary-fixed/5 to-transparent -z-10 pointer-events-none"></div>
+<div class="fixed top-20 right-10 w-32 h-32 border-t-2 border-r-2 border-outline-variant/10 -z-10"></div>
+<div class="fixed bottom-20 left-10 w-32 h-32 border-b-2 border-l-2 border-outline-variant/10 -z-10"></div>
+<!-- Atmospheric Micro-interaction -->
+<script>
+        function handleSubmit() {
+            const selected = document.querySelector('input[name="fear"]:checked');
+            if (selected) {
+                // Save selected fear to sessionStorage
+                sessionStorage.setItem('selectedFear', selected.value);
+                // Flash effect for "Shock" feel
+                document.body.classList.add('opacity-50');
+                setTimeout(() => {
+                    document.body.classList.remove('opacity-50');
+                    alert('MIEDO REGISTRADO: Procediendo a la configuración de castigos.');
+                }, 150);
+            }
+        }
+
+        // Add subtle hover tracking effect to cards
+        document.querySelectorAll('label').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+<!-- Visual Polish: Grid Lines -->
+<div class="fixed inset-0 pointer-events-none -z-20 opacity-[0.03]" style="background-image: linear-gradient(#CCFF00 1px, transparent 1px), linear-gradient(90deg, #CCFF00 1px, transparent 1px); background-size: 40px 40px;">
+</div>
+
+
+</body></html>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+      document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+    }
+  } catch(e) {}
+});
+</script>

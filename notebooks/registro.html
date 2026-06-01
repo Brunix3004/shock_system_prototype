@@ -1,0 +1,222 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121317;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .friction-gradient {
+            background: radial-gradient(circle at 50% 50%, #1a1b1f 0%, #0d0e12 100%);
+        }
+        .volt-shadow {
+            box-shadow: 4px 4px 0px 0px #c3f400;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 z-50 bg-background border-b border-outline-variant/20 fixed top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="bolt">bolt</span>
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed">SHOCK_SYSTEM</h1>
+</div>
+<button class="text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-75">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="flex-grow flex items-center justify-center px-margin-mobile pt-24 pb-12 friction-gradient">
+<div class="w-full max-w-[400px] flex flex-col gap-8">
+<div class="space-y-2">
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-primary-fixed leading-tight">Únete a la terapia.</h2>
+<p class="font-body-md text-on-surface-variant max-w-[300px]">La disciplina es el único antídoto contra la mediocridad digital.</p>
+</div>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="space-y-4">
+<div class="group">
+<label class="block font-label-lg text-label-lg text-on-surface-variant group-focus-within:text-primary-fixed mb-2 transition-colors">NOMBRE</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-none px-4 py-3 text-on-surface focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-all placeholder:text-on-surface-variant/30 font-code" placeholder="SURVIVOR_ID" type="text">
+</div>
+<div class="group">
+<label class="block font-label-lg text-label-lg text-on-surface-variant group-focus-within:text-primary-fixed mb-2 transition-colors">EMAIL</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-none px-4 py-3 text-on-surface focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-all placeholder:text-on-surface-variant/30 font-code" placeholder="user@shock.system" type="email">
+</div>
+<div class="group">
+<label class="block font-label-lg text-label-lg text-on-surface-variant group-focus-within:text-primary-fixed mb-2 transition-colors">PASSWORD</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-none px-4 py-3 text-on-surface focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-all placeholder:text-on-surface-variant/30 font-code" placeholder="••••••••" type="password">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant cursor-pointer hover:text-primary-fixed transition-colors" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="group">
+<label class="block font-label-lg text-label-lg text-on-surface-variant group-focus-within:text-primary-fixed mb-2 transition-colors">CONFIRMAR PASSWORD</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-none px-4 py-3 text-on-surface focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-all placeholder:text-on-surface-variant/30 font-code" placeholder="••••••••" type="password">
+</div>
+</div>
+<div class="flex flex-col gap-4 pt-4">
+<button class="bg-primary-fixed text-on-primary-fixed font-headline-md text-headline-md py-4 rounded-none hover:bg-primary-fixed-dim transition-all active:scale-[0.98] volt-shadow border-none">
+                        <a href="configuracion.html">Registrarme</a>
+                    </button><button class="flex items-center justify-center gap-2 bg-surface-container-low text-on-surface font-label-lg text-label-lg py-4 border border-outline-variant/30 hover:bg-surface-container-high transition-all active:scale-[0.98] mt-2">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+    </svg>
+    Registrarme con Google
+</button>
+<div class="flex items-center gap-2 py-2">
+<div class="h-[1px] flex-grow bg-outline-variant/20"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">PROTOCOL_INIT</span>
+<div class="h-[1px] flex-grow bg-outline-variant/20"></div>
+</div>
+<a class="text-center font-body-sm text-body-sm text-on-surface-variant hover:text-primary-fixed transition-colors underline decoration-outline-variant/30 underline-offset-4" href="#">
+                        ¿Ya tienes cuenta? Inicia sesión
+                    </a>
+</div>
+</form>
+<div class="bg-surface-container-high p-4 border-l-2 border-primary-fixed flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-fixed mt-1" data-icon="warning">warning</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-primary-fixed">ADVERTENCIA DE SISTEMA</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Al unirte, aceptas que la terapia de fricción es irreversible una vez activada. Se aplicarán restricciones visuales severas.</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-8 text-center border-t border-outline-variant/10">
+<p class="font-code text-label-md text-on-surface-variant/40">SHOCK_SYSTEM // V.4.0.2 // ENFORCED_PRODUCTIVITY</p>
+</footer>
+<script>
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        const visibilityBtn = document.querySelector('[data-icon="visibility"]');
+        if (visibilityBtn) {
+            visibilityBtn.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.textContent = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    this.textContent = 'visibility';
+                }
+            });
+        }
+    </script>
+
+
+</body></html>

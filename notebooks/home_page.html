@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHOCK_SYSTEM Mobile Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif; }
+  .phone {
+    width: 375px;
+    min-height: 812px;
+    background: #000;
+    border-radius: 50px;
+    border: 10px solid #1a1a1a;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: inset 0 0 0 1px #333;
+  }
+  .wallpaper {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #0a0c14 0%, #0e1020 40%, #090c18 100%);
+  }
+  .notch {
+    position: relative; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 28px 4px;
+  }
+  .notch-time { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
+  .notch-icons { display: flex; align-items: center; gap: 6px; }
+  .notch-icons svg { fill: #fff; }
+  .dynamic-island {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 34px;
+    background: #000; border-radius: 20px;
+    z-index: 20;
+  }
+  .scroll-area {
+    position: relative; z-index: 5;
+    padding: 0 18px;
+    margin-top: 54px;
+    overflow-y: auto;
+    max-height: 680px;
+  }
+  .shock-widget {
+    background: #c3f400;
+    border-radius: 24px;
+    padding: 18px 20px 16px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .shock-widget-bg-icon {
+    position: absolute; right: -8px; top: -8px;
+    font-size: 88px; opacity: 0.08; line-height: 1;
+    color: #000; pointer-events: none; font-style: normal;
+  }
+  .shock-header { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+  .shock-header-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,0.35); }
+  .shock-label { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: rgba(0,0,0,0.55); text-transform: uppercase; }
+  .shock-time { font-size: 52px; font-weight: 800; line-height: 1; color: #1a2100; letter-spacing: -3px; margin-bottom: 4px; }
+  .shock-session-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: rgba(0,0,0,0.5); text-transform: uppercase; margin-bottom: 14px; }
+  .shock-progress-row { display: flex; align-items: center; gap: 10px; }
+  .shock-bar-bg { flex: 1; height: 5px; border-radius: 10px; background: rgba(0,0,0,0.15); overflow: hidden; }
+  .shock-bar-fill { height: 100%; border-radius: 10px; background: rgba(0,0,0,0.45); transition: width 1s linear; }
+  .shock-pct { font-size: 12px; font-weight: 700; color: rgba(0,0,0,0.5); min-width: 32px; text-align: right; }
+  .section-label {
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.06em; margin-bottom: 16px; text-transform: uppercase; padding-left: 4px;
+  }
+  .apps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-bottom: 20px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+  .app-icon-wrap {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+    transition: transform 0.15s ease;
+  }
+  .app-icon-wrap:active { transform: scale(0.92); }
+  .app-name { font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.85); text-align: center; max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dock-bar { position: relative; z-index: 10; padding: 0 20px 10px; margin-top: 8px; }
+  .dock-inner {
+    background: rgba(255,255,255,0.1);
+    border-radius: 30px;
+    padding: 12px 16px;
+    display: flex; justify-content: space-around; align-items: center;
+    backdrop-filter: blur(20px);
+    border: 0.5px solid rgba(255,255,255,0.12);
+  }
+  .home-bar { width: 120px; height: 5px; border-radius: 10px; background: rgba(255,255,255,0.2); margin: 10px auto 8px; }
+
+  /* --- Friction overlay --- */
+  .friction-overlay {
+    display: none;
+    position: absolute; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.92);
+    flex-direction: column; align-items: center;
+    justify-content: center; padding: 36px 28px; text-align: center;
+  }
+  .friction-overlay.active { display: flex; }
+  .friction-icon { font-size: 64px; margin-bottom: 16px; }
+  .friction-counter {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(195,244,0,0.5);
+    margin-bottom: 16px;
+  }
+  .friction-counter span { color: #c3f400; }
+  .friction-app-tag {
+    display: inline-block;
+    background: rgba(195,244,0,0.12);
+    border: 1px solid rgba(195,244,0,0.3);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    color: #c3f400; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .friction-title { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; text-transform: uppercase; margin-bottom: 10px; line-height: 1.2; }
+  .friction-body { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.55; max-width: 240px; margin-bottom: 28px; }
+  .friction-warning {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: rgba(195,244,0,0.6); text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .friction-warning.last { color: #ff4444; }
+  .friction-btn {
+    background: #c3f400; color: #1a2100;
+    border: none; border-radius: 14px; padding: 14px 36px;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer; transition: transform 0.1s ease;
+    font-family: inherit;
+  }
+  .friction-btn:active { transform: scale(0.97); }
+  svg.app-svg { width: 60px; height: 60px; border-radius: 16px; display: block; }
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="wallpaper"></div>
+  <div class="dynamic-island"></div>
+
+  <div class="notch">
+    <span class="notch-time" id="clock">19:24</span>
+    <div class="notch-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="3" width="3" height="9" rx="1" opacity="0.35"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity="0.55"/><rect x="9" y="0.5" width="3" height="11.5" rx="1" opacity="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="15" height="12" viewBox="0 0 15 12"><path d="M7.5 2.5 C4 2.5 1 5 0 7 C2.5 4.5 5 3.5 7.5 3.5 C10 3.5 12.5 4.5 15 7 C14 5 11 2.5 7.5 2.5Z" opacity="0.4"/><path d="M7.5 5C5.2 5 3.2 6.3 2 7.8 C3.5 6.2 5.3 5.3 7.5 5.3C9.7 5.3 11.5 6.2 13 7.8C11.8 6.3 9.8 5 7.5 5Z" opacity="0.7"/><path d="M7.5 7.5C6.2 7.5 5 8.3 4.2 9.3 C5.2 8.1 6.3 7.3 7.5 7.3C8.7 7.3 9.8 8.1 10.8 9.3C10 8.3 8.8 7.5 7.5 7.5Z"/><circle cx="7.5" cy="11" r="1.3"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#fff" stroke-width="1.2" fill="none"/><rect x="22" y="3.5" width="2" height="5" rx="1" fill="#fff" opacity="0.5"/><rect x="1.5" y="2.5" width="6" height="7" rx="1.5" fill="#fff" opacity="0.9"/></svg>
+    </div>
+  </div>
+
+  <div class="scroll-area">
+    <!-- SHOCK_SYSTEM Widget -->
+    <div class="shock-widget" id="shock-widget">
+      <span class="shock-widget-bg-icon">⚡</span>
+      <div class="shock-header">
+        <div class="shock-header-dot"></div>
+        <span class="shock-label">SHOCK_SYSTEM · Activo</span>
+      </div>
+      <div class="shock-time" id="countdown">32:56</div>
+      <div class="shock-session-label">Sesión de choque activa</div>
+      <div class="shock-progress-row">
+        <div class="shock-bar-bg">
+          <div class="shock-bar-fill" id="progress-bar" style="width:65%"></div>
+        </div>
+        <span class="shock-pct" id="pct-label">65%</span>
+      </div>
+    </div>
+
+    <!-- Recientes: todas con friction -->
+    <div class="section-label">Recientes</div>
+    <div class="apps-row">
+      <div class="app distraction-app" data-label="Instagram">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><defs><linearGradient id="ig1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda77"/><stop offset="35%" stop-color="#f97316"/><stop offset="65%" stop-color="#e11d48"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="60" height="60" rx="16" fill="url(#ig1)"/><rect x="17" y="17" width="26" height="26" rx="7" stroke="white" stroke-width="2.5" fill="none"/><circle cx="30" cy="30" r="7.5" stroke="white" stroke-width="2.5" fill="none"/><circle cx="38.5" cy="21.5" r="2" fill="white"/></svg>
+        </div>
+        <span class="app-name">Instagram</span>
+      </div>
+      <div class="app distraction-app" data-label="WhatsApp">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#25d366"/><path d="M30 14C21.2 14 14 21.2 14 30c0 2.8.8 5.5 2.1 7.8L14 46l8.5-2.1C24.7 45.2 27.3 46 30 46c8.8 0 16-7.2 16-16S38.8 14 30 14zm7.8 22.1c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.4.1-2.3-.1-.5-.1-1.2-.3-2.1-.7-3.6-1.6-6-5.3-6.2-5.5-.2-.2-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.8.3-.3.7-.4 1-.4.2 0 .5 0 .7.01.2 0 .5-.1.8.6.3.7 1 2.4 1.1 2.6.1.2.2.4.1.6-.1.2-.2.4-.3.5-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.3.6.4.1.3.1 1.3-.2 2.2z" fill="white"/></svg>
+        </div>
+        <span class="app-name">WhatsApp</span>
+      </div>
+      <div class="app distraction-app" data-label="TikTok">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#010101"/><path d="M39 22.5c2 1.3 4.3 2 6.8 2v-5c-1.5 0-2.9-.4-4.1-1.1v10.8c0 5.4-4.4 9.8-9.8 9.8S23 34.6 23 29.2s4.4-9.8 9.8-9.8c.3 0 .6 0 .9.02v-5c-.3-.02-.6-.02-.9-.02-8.2 0-14.8 6.6-14.8 14.8s6.6 14.8 14.8 14.8 14.8-6.6 14.8-14.8V22.5H39z" fill="white"/><path d="M39 22.5v-5c-2.5 0-4.8-.7-6.8-2l-4.1 3c1.2.7 2.6 1.1 4.1 1.1 2.8 0 5.3 1.1 7.1 2.9h-.3z" fill="#fe2c55"/><path d="M32.2 19.4c.3 0 .6 0 .9.02v-5c-.3-.02-.6-.02-.9-.02-8.2 0-14.8 6.6-14.8 14.8 0 3.6 1.3 6.9 3.4 9.5l4.1-3c-1.5-2-2.4-4.5-2.4-7.2-.1-5.1 4.2-9.1 9.7-9.1z" fill="#69c9d0"/></svg>
+        </div>
+        <span class="app-name">TikTok</span>
+      </div>
+      <div class="app distraction-app" data-label="Spotify">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#1DB954"/><path d="M42 33.2c-5.6-3.3-14.8-3.6-20.1-2-.5.15-.85.68-.7 1.2.15.5.7.85 1.2.7 4.8-1.45 13.3-1.2 18.4 1.8.2.1.4.15.6.15.4 0 .8-.2 1-.55.35-.55.15-1.25-.4-1.3zM41.5 28.1c-6.5-3.85-16.3-4.2-22.1-2.3-.6.2-1 .8-.8 1.4.2.6.8 1 1.4.8 5.3-1.65 14.3-1.3 20.2 2.2.2.12.4.18.62.18.45 0 .9-.25 1.1-.7.3-.6.1-1.3-.42-1.58zM41.1 22.9c-7.6-4.5-20.1-5-27.8-2.7-.65.2-1 .9-.8 1.55.2.65.9 1 1.55.8 7.1-2.1 18.8-1.7 26 2.4.22.13.46.2.7.2.48 0 .95-.25 1.2-.7.35-.6.15-1.37-.45-1.55z" fill="black" opacity="0.8"/></svg>
+        </div>
+        <span class="app-name">Spotify</span>
+      </div>
+    </div>
+
+    <!-- Apps normales -->
+    <div class="section-label">Apps</div>
+    <div class="apps-row">
+      <div class="app" data-label="Yape">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#7b1fa2"/><text x="30" y="38" font-size="26" text-anchor="middle" fill="white" font-weight="800" font-family="Arial">Y</text></svg>
+        </div>
+        <span class="app-name">Yape</span>
+      </div>
+      <div class="app" data-label="Maps">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#fff"/><path d="M30 10c-7.2 0-13 5.8-13 13 0 9 13 27 13 27s13-18 13-27c0-7.2-5.8-13-13-13zm0 17c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" fill="#ea4335"/></svg>
+        </div>
+        <span class="app-name">Maps</span>
+      </div>
+      <div class="app" data-label="Chrome">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#fff"/><circle cx="30" cy="30" r="10" fill="#4285f4"/><path d="M30 20h17.3c-2.4-4.2-6.2-7.3-10.8-8.8L30 20z" fill="#ea4335"/><path d="M47.3 20H30l-8.5 14.7c1.7 2 4.1 3.3 6.8 3.3 4.7 0 8.6-3.4 9.4-7.8L47.3 20z" fill="#fbbc05"/><path d="M21.5 34.7L12.7 20C11 22.7 10 25.7 10 29c0 5.5 2.8 10.3 7 13.3L21.5 34.7z" fill="#34a853"/><path d="M17 42.3c2.9 2.1 6.4 3.7 10 3.7 5 0 9.4-2 12.7-5.3L30 30l-13 12.3z" fill="#4285f4" opacity="0.7"/><circle cx="30" cy="30" r="6.5" fill="white"/></svg>
+        </div>
+        <span class="app-name">Chrome</span>
+      </div>
+      <div class="app" data-label="Gmail">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#fff"/><path d="M14 18l16 13 16-13" fill="#ea4335"/><path d="M12 20v20l11-10L12 20z" fill="#c5221f"/><path d="M48 20v20L37 30l11-10z" fill="#c5221f"/><path d="M12 40h36l-11-10-7 5.5-7-5.5L12 40z" fill="#34a853" opacity="0.7"/></svg>
+        </div>
+        <span class="app-name">Gmail</span>
+      </div>
+      <div class="app" data-label="YouTube">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#ff0000"/><polygon points="26,22 26,38 40,30" fill="white"/></svg>
+        </div>
+        <span class="app-name">YouTube</span>
+      </div>
+      <div class="app" data-label="Notion">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#fff"/><text x="18" y="42" font-size="30" fill="#000" font-weight="900" font-family="serif">N</text></svg>
+        </div>
+        <span class="app-name">Notion</span>
+      </div>
+      <div class="app" data-label="Clima">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="60" height="60" rx="16" fill="url(#sky)"/><circle cx="30" cy="22" r="9" fill="#fde68a"/><ellipse cx="30" cy="38" rx="15" ry="7" fill="white"/></svg>
+        </div>
+        <span class="app-name">Clima</span>
+      </div>
+      <div class="app" data-label="Config.">
+        <div class="app-icon-wrap">
+          <svg class="app-svg" viewBox="0 0 60 60"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ca3af"/><stop offset="100%" stop-color="#6b7280"/></linearGradient></defs><rect width="60" height="60" rx="16" fill="url(#sg)"/><path d="M30 18c-1.3 0-2 .8-2.3 1.7L27 22c-.7.2-1.4.5-2 .9l-2.3-.9c-.9-.4-2-.1-2.5.7l-2 3.5c-.5.8-.3 2 .5 2.5l2 1.4c0 .3-.1.6-.1 1 0 .4 0 .7.1 1l-2 1.4c-.8.5-1 1.7-.5 2.5l2 3.5c.5.8 1.6 1.1 2.5.7l2.3-.9c.6.4 1.3.7 2 .9l.7 2.3c.3.9 1 1.7 2.3 1.7s2-.8 2.3-1.7l.7-2.3c.7-.2 1.4-.5 2-.9l2.3.9c.9.4 2 .1 2.5-.7l2-3.5c.5-.8.3-2-.5-2.5l-2-1.4c0-.3.1-.6.1-1 0-.4 0-.7-.1-1l2-1.4c.8-.5 1-1.7.5-2.5l-2-3.5c-.5-.8-1.6-1.1-2.5-.7l-2.3.9c-.6-.4-1.3-.7-2-.9l-.7-2.3c-.3-.9-1-1.7-2.3-1.7zm0 8c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4z" fill="white"/></svg>
+        </div>
+        <span class="app-name">Config.</span>
+      </div>
+    </div>
+    <div style="height: 12px;"></div>
+  </div>
+
+  <!-- Dock -->
+  <div class="dock-bar">
+    <div class="dock-inner">
+      <div class="app">
+        <div class="app-icon-wrap" style="width:58px;height:58px;background:#2ecc71;border-radius:18px;">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M25 20.7c-1.7 1.7-4.5 2-6.5.7L8.6 11.5c-1.3-2-.9-4.8.7-6.5 1-1 2.4-1.2 3.2-.4l2.2 2.2c.8.8.6 2.1-.3 2.8l-.6.5c-.4.3-.4.8-.1 1.1l5 5.1c.3.3.8.3 1.1-.1l.5-.6c.7-.9 2-.9 2.8-.3l2.2 2.2c.9.8.7 2.2-.3 3.2z" fill="white"/></svg>
+        </div>
+      </div>
+      <div class="app">
+        <div class="app-icon-wrap" style="width:58px;height:58px;background:#3b82f6;border-radius:18px;">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M5 7h20c.55 0 1 .45 1 1v14c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1z" stroke="white" stroke-width="2" fill="none"/><path d="M4 8l11 9 11-9" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="app">
+        <div class="app-icon-wrap" style="width:58px;height:58px;background:#1c1c1e;border:1.5px solid rgba(255,255,255,0.15);border-radius:18px;">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="5" y="7" width="20" height="16" rx="3" stroke="white" stroke-width="1.8" fill="none"/><circle cx="15" cy="15" r="4" stroke="white" stroke-width="1.8" fill="none"/><circle cx="15" cy="15" r="1.2" fill="white"/><circle cx="23" cy="9" r="1.4" fill="white"/></svg>
+        </div>
+      </div>
+      <div class="app">
+        <div class="app-icon-wrap" style="width:58px;height:58px;background:#1c1c1e;border:1.5px solid rgba(255,255,255,0.15);border-radius:18px;padding:0;overflow:hidden;">
+          <svg width="58" height="58" viewBox="0 0 58 58"><rect width="29" height="29" fill="#ff6b6b"/><rect x="29" width="29" height="29" fill="#4ecdc4"/><rect y="29" width="29" height="29" fill="#45b7d1"/><rect x="29" y="29" width="29" height="29" fill="#f9ca24"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="home-bar"></div>
+  </div>
+
+  <!-- Friction overlay -->
+  <div class="friction-overlay" id="friction-layer">
+    <div class="friction-icon">🔒</div>
+    <div class="friction-counter">Intento <span id="counter-display">1</span> de 3</div>
+    <div class="friction-app-tag" id="friction-app-name">Instagram</div>
+    <div class="friction-title" id="friction-title">Distracción detectada</div>
+    <p class="friction-body" id="friction-body">Has intentado salir del ecosistema de enfoque. SHOCK_SYSTEM requiere validación para romper la sesión.</p>
+    <div class="friction-warning" id="friction-warning">⚠ Próximo intento activa protocolo de bloqueo</div>
+    <button class="friction-btn" id="friction-btn" onclick="closeFriction()">Reiniciar enfoque</button>
+  </div>
+</div>
+
+<script>
+  // --- Timer ---
+  const timerKey = 'shockWidgetTime';
+  let time = parseInt(localStorage.getItem(timerKey) || '1976', 10);
+  const countdownEl = document.getElementById('countdown');
+  const progressEl = document.getElementById('progress-bar');
+  const pctEl = document.getElementById('pct-label');
+
+  function updateTimer() {
+    const m = Math.floor(time / 60);
+    const s = time % 60;
+    countdownEl.textContent = m.toString().padStart(2,'0') + ':' + s.toString().padStart(2,'0');
+    const pct = Math.round((time / 3600) * 100);
+    progressEl.style.width = pct + '%';
+    pctEl.textContent = pct + '%';
+    if (time > 0) time--;
+    localStorage.setItem(timerKey, String(time));
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // Widget click → modo estudio
+  document.getElementById('shock-widget').addEventListener('click', () => {
+    localStorage.setItem(timerKey, String(time));
+    location.href = 'modo_estudio.html';
+  });
+
+  // --- Friction / distraction counter ---
+  const FRICTION_LIMIT = 3;
+  let distractionCount = parseInt(sessionStorage.getItem('distractionCount') || '0', 10);
+
+  const messages = [
+    {
+      title: 'Distracción detectada',
+      body: 'Has intentado salir del ecosistema de enfoque. SHOCK_SYSTEM requiere validación para romper la sesión.',
+      warning: '⚠ Próximo intento activa protocolo de bloqueo'
+    },
+    {
+      title: '¿En serio? Segunda vez.',
+      body: 'Cada distracción rompe tu estado de flow. Ya llevas dos. El siguiente intento activa el bloqueo total.',
+      warning: '🚨 Un intento más y serás redirigido'
+    }
+  ];
+
+  function showFriction(appName) {
+    distractionCount++;
+    sessionStorage.setItem('distractionCount', String(distractionCount));
+
+    if (distractionCount >= FRICTION_LIMIT) {
+      // Redirigir con parámetro de app
+      sessionStorage.setItem('distractionCount', '0');
+      location.href = 'distraccion_animacion.html?app=' + encodeURIComponent(appName);
+      return;
+    }
+
+    const msgIndex = Math.min(distractionCount - 1, messages.length - 1);
+    const msg = messages[msgIndex];
+
+    document.getElementById('counter-display').textContent = distractionCount;
+    document.getElementById('friction-app-name').textContent = appName;
+    document.getElementById('friction-title').textContent = msg.title;
+    document.getElementById('friction-body').textContent = msg.body;
+
+    const warningEl = document.getElementById('friction-warning');
+    warningEl.textContent = msg.warning;
+    warningEl.className = 'friction-warning' + (distractionCount >= 2 ? ' last' : '');
+
+    document.getElementById('friction-layer').classList.add('active');
+  }
+
+  function closeFriction() {
+    document.getElementById('friction-layer').classList.remove('active');
+  }
+
+  // Asignar friction a todas las apps "recientes"
+  document.querySelectorAll('.distraction-app').forEach(icon => {
+    icon.addEventListener('click', e => {
+      e.preventDefault();
+      const appName = icon.getAttribute('data-label') || 'App';
+      showFriction(appName);
+    });
+  });
+
+  // Micro-interacción en apps normales
+  document.querySelectorAll('.app:not(.distraction-app)').forEach(icon => {
+    icon.addEventListener('click', () => {
+      const wrap = icon.querySelector('.app-icon-wrap');
+      if (!wrap) return;
+      wrap.style.transform = 'scale(0.88)';
+      setTimeout(() => { wrap.style.transform = ''; }, 150);
+    });
+  });
+
+  // Reloj en tiempo real
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours().toString().padStart(2,'0');
+    const m = now.getMinutes().toString().padStart(2,'0');
+    document.getElementById('clock').textContent = h + ':' + m;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+</script>
+</body>
+</html>

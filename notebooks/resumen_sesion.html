@@ -1,0 +1,289 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SHOCK_SYSTEM - Sesión Finalizada</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121317;
+            color: #e3e2e7;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .donut-chart {
+            transform: rotate(-90deg);
+        }
+        .animate-dash {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2s ease-out forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background flex justify-between items-center w-full px-margin-mobile h-16 z-50 border-b border-outline-variant/20 sticky top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed dark:text-primary-fixed" data-icon="bolt">bolt</span>
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed dark:text-primary-fixed">SHOCK_SYSTEM</h1>
+</div>
+<button class="active:scale-95 duration-75 text-on-surface-variant hover:text-primary-fixed transition-colors">
+<a href="ajuste_personalidad.html"><span class="material-symbols-outlined" data-icon="settings">settings</span></a>
+</button>
+</header>
+<main class="max-w-container-max-width mx-auto px-margin-mobile py-8 md:py-12 flex flex-col items-center gap-10">
+<!-- Hero Title Section -->
+<div class="text-center space-y-2">
+<h2 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl uppercase tracking-tight text-on-background">Sesión Finalizada.</h2>
+<div class="h-1 w-24 bg-primary-fixed mx-auto"></div>
+</div>
+<!-- Main Statistical Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter w-full">
+<!-- Donut Chart Card -->
+<div class="md:col-span-7 bg-surface-container-low border border-outline-variant/20 p-8 flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="relative w-64 h-64 md:w-80 md:h-80">
+<!-- SVG Donut -->
+<svg class="donut-chart w-full h-full" viewBox="0 0 100 100">
+<!-- Background Circle -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#1e1f23" stroke-width="8"></circle>
+<!-- Pausas (Gray) -->
+<circle class="animate-dash" cx="50" cy="50" fill="transparent" r="40" stroke="#474746" stroke-dasharray="251.2" stroke-dashoffset="200" stroke-width="8"></circle>
+<!-- Intentos de Distracción (Darker Gray) -->
+<circle class="animate-dash" cx="50" cy="50" fill="transparent" r="40" stroke="#343539" stroke-dasharray="251.2" stroke-dashoffset="230" stroke-width="8"></circle>
+<!-- Tiempo Enfocado (Volt Yellow) -->
+<circle class="animate-dash" cx="50" cy="50" fill="transparent" r="40" stroke="#c3f400" stroke-dasharray="251.2" stroke-dashoffset="60" stroke-width="8"></circle>
+</svg>
+<!-- Center Overlay -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-xl font-black text-primary-fixed">88%</span>
+<span class="text-label-md font-label-md uppercase tracking-widest text-on-surface-variant">Eficiencia</span>
+</div>
+</div>
+<div class="mt-8 flex flex-wrap justify-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-primary-fixed"></div>
+<span class="text-label-lg font-label-lg uppercase">Tiempo Enfocado</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-surface-container-highest"></div>
+<span class="text-label-lg font-label-lg uppercase text-on-surface-variant">Distracciones</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-on-secondary-fixed-variant"></div>
+<span class="text-label-lg font-label-lg uppercase text-on-surface-variant">Pausas</span>
+</div>
+</div>
+</div>
+<!-- Stats & AI Sidebar -->
+<div class="md:col-span-5 flex flex-col gap-gutter">
+<!-- Result Cards -->
+<div class="bg-surface-container-low border border-outline-variant/20 p-6 flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="timer">timer</span>
+</div>
+<span class="text-label-md font-label-md uppercase text-on-surface-variant">Tiempo Total</span>
+<span class="text-headline-md font-headline-md text-on-background">02:00:00</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 p-6 flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="emergency_home">emergency_home</span>
+</div>
+<span class="text-label-md font-label-md uppercase text-on-surface-variant">Fugas de Foco</span>
+<span class="text-headline-md font-headline-md text-on-background">03 Intentos</span>
+</div>
+<!-- AI Message -->
+<div class="flex-grow bg-primary-fixed/5 border-2 border-primary-fixed p-6 relative">
+<div class="absolute -top-3 left-4 bg-primary-fixed text-on-primary-fixed px-2 text-label-md font-black uppercase">IA_FEEDBACK</div>
+<p class="text-body-lg font-body-lg text-primary-fixed leading-tight italic">
+                        "Sobreviviste 2 horas. Solo intentaste huir 3 veces. Nada mal."
+                    </p>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-2 h-2 bg-primary-fixed animate-pulse"></div>
+<span class="text-code font-code text-primary-fixed/60 uppercase">Analizando patrones de debilidad...</span>
+</div>
+</div>
+</div>
+</div>
+<!-- History/Log Section -->
+<div class="w-full bg-surface-container-low border border-outline-variant/10 p-6">
+<h3 class="text-label-lg font-label-lg uppercase mb-4 border-b border-outline-variant/20 pb-2">Log de Actividad</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-code font-code">
+<span class="text-on-surface-variant">[14:00:01] SESIÓN_INICIADA</span>
+<span class="text-primary-fixed">OK</span>
+</div>
+<div class="flex justify-between items-center text-code font-code">
+<span class="text-on-surface-variant">[14:45:22] DISTRACCIÓN_DETECTADA: "youtube.com"</span>
+<span class="text-error">BLOQUEADO</span>
+</div>
+<div class="flex justify-between items-center text-code font-code">
+<span class="text-on-surface-variant">[15:12:10] PAUSA_MANUAL (5 min)</span>
+<span class="text-on-surface-variant">COMPLETADO</span>
+</div>
+<div class="flex justify-between items-center text-code font-code">
+<span class="text-on-surface-variant">[16:00:00] OBJETIVO_ALCANZADO</span>
+<span class="text-primary-fixed">FINALIZADO</span>
+</div>
+</div>
+</div>
+<!-- Action Section -->
+<div class="w-full flex justify-center py-8">
+<button class="bg-primary-fixed text-on-primary-fixed px-12 py-4 font-headline-md text-headline-md uppercase rounded-none transition-all active:scale-95 hover:bg-white hover:text-black border-2 border-primary-fixed flex items-center gap-3">
+                <a href="dashboard.html">Volver al Inicio</a>
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Footer Decorative Line -->
+<section class="premium-promo-footer w-full bg-surface-container-lowest border-t-2 border-primary-fixed/30 py-6 px-margin-mobile mb-2">
+  <div class="max-w-container-max-width mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary-fixed" data-icon="workspace_premium">workspace_premium</span>
+      <p class="text-label-lg font-label-lg uppercase tracking-wider text-on-surface">
+        CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL <span class="text-primary-fixed font-black">MODO HARDCORE</span>
+      </p>
+    </div>
+    <button class="px-6 py-2 border-2 border-primary-fixed text-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed transition-all font-label-lg uppercase">
+      MEJORAR AHORA
+    </button>
+  </div>
+</section><footer class="w-full h-2 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-30 fixed bottom-0 left-0"></footer>
+<script>
+        // Micro-interaction for result cards
+        document.querySelectorAll('.bg-surface-container-low').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('border-primary-fixed/40');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('border-primary-fixed/40');
+            });
+        });
+
+        // Simulating some UI "glitch" or data loading for atmospheric effect
+        console.log("SHOCK_SYSTEM // Session Data Decrypted.");
+        console.log("Integrity: 100%");
+        console.log("Focus maintained despite 3 breach attempts.");
+    </script>
+
+
+</body></html>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+                document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+            }
+        } catch(e) {}
+    });
+    </script>

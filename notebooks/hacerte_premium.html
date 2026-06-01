@@ -1,0 +1,242 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121317;
+            color: #e3e2e7;
+            overflow-x: hidden;
+        }
+        .premium-gradient {
+            background: radial-gradient(circle at top right, #3c4d00 0%, #121317 70%);
+        }
+        .glass-card {
+            background: rgba(26, 27, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(195, 244, 0, 0.1);
+        }
+        .bolt-flicker {
+            animation: flicker 3s infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+            52% { opacity: 0.9; }
+            54% { opacity: 0.3; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#161e00",
+                      "surface-container-highest": "#343539",
+                      "inverse-surface": "#e3e2e7",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-bright": "#38393d",
+                      "on-tertiary-fixed": "#410001",
+                      "on-surface-variant": "#c4c9ac",
+                      "secondary-fixed": "#e5e2e1",
+                      "surface-container-low": "#1a1b1f",
+                      "surface-dim": "#121317",
+                      "primary-fixed-dim": "#abd600",
+                      "primary-fixed": "#c3f400",
+                      "outline": "#8e9379",
+                      "on-secondary-container": "#b7b5b4",
+                      "tertiary": "#ffffff",
+                      "on-background": "#e3e2e7",
+                      "background": "#121317",
+                      "on-secondary": "#313030",
+                      "surface-container-high": "#292a2e",
+                      "surface-variant": "#343539",
+                      "on-primary-container": "#556d00",
+                      "secondary": "#c8c6c5",
+                      "on-primary": "#283500",
+                      "on-error": "#690005",
+                      "tertiary-fixed-dim": "#ffb4aa",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "surface-container-lowest": "#0d0e12",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "error": "#ffb4ab",
+                      "outline-variant": "#444933",
+                      "surface": "#121317",
+                      "primary": "#ffffff",
+                      "inverse-on-surface": "#2f3034",
+                      "on-tertiary-container": "#ca0a0f",
+                      "tertiary-fixed": "#ffdad5",
+                      "primary-container": "#c3f400",
+                      "surface-container": "#1e1f23",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#474746",
+                      "on-tertiary-fixed-variant": "#930005",
+                      "inverse-primary": "#506600",
+                      "secondary-container": "#474746",
+                      "on-tertiary": "#690003",
+                      "tertiary-container": "#ffdad5",
+                      "surface-tint": "#abd600",
+                      "on-surface": "#e3e2e7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max-width": "1200px",
+                      "unit": "8px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col overflow-hidden">
+<!-- Top AppBar (from JSON guidance) -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 z-50 bg-background dark:bg-background border-b border-outline-variant/20 fixed top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="bolt">bolt</span>
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed dark:text-primary-fixed">SHOCK_SYSTEM</h1>
+</div>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-75">
+<a href="dashboard.html"><span class="material-symbols-outlined" data-icon="close">close</span></a>
+</button>
+</header>
+<!-- Main Content: Paywall Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center pt-20 pb-24 px-margin-mobile relative premium-gradient overflow-y-auto">
+<!-- Luxury Visual Element -->
+<div class="absolute top-20 right-[-10%] w-64 h-64 bg-primary-fixed/10 blur-[100px] rounded-full"></div>
+<div class="absolute bottom-20 left-[-10%] w-80 h-80 bg-on-tertiary-container/5 blur-[120px] rounded-full"></div>
+<div class="w-full max-w-md z-10 flex flex-col items-center">
+<!-- Hero Icon -->
+<div class="mb-6 relative">
+<div class="absolute inset-0 bg-primary-fixed blur-2xl opacity-20 animate-pulse"></div>
+<div class="w-20 h-20 bg-surface-container-high border-2 border-primary-fixed flex items-center justify-center rounded-xl relative">
+<span class="material-symbols-outlined text-primary-fixed text-5xl bolt-flicker" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+<!-- Headline -->
+<h2 class="font-headline-xl text-headline-xl text-center mb-2 tracking-tight text-primary-fixed">Asistente de Choque PRO.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-8 px-4">
+                Eleva tu disciplina al nivel industrial. Sin excusas. Sin escapatoria.
+            </p>
+<!-- Benefits Bento Card -->
+<div class="w-full space-y-3 mb-10">
+<!-- Benefit 1 -->
+<div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:border-primary-fixed/40 transition-all duration-300">
+<div class="w-10 h-10 flex items-center justify-center bg-on-tertiary-container/20 rounded-lg text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+</div>
+<div class="flex-grow">
+<p class="font-label-lg text-label-lg text-on-surface">❌ Cero anuncios</p>
+<p class="text-[12px] text-on-surface-variant/70">Foco ininterrumpido sin distracciones comerciales.</p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:border-primary-fixed/40 transition-all duration-300">
+<div class="w-10 h-10 flex items-center justify-center bg-primary-fixed/10 rounded-lg text-primary-fixed">
+<span class="material-symbols-outlined" data-icon="psychology" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="flex-grow">
+<p class="font-label-lg text-label-lg text-on-surface">🧠 IA Adaptativa: Insultos personalizados</p>
+<p class="text-[12px] text-on-surface-variant/70">Algoritmos que aprenden tus debilidades para motivarte.</p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:border-primary-fixed/40 transition-all duration-300 border-primary-fixed/30 border-2">
+<div class="w-10 h-10 flex items-center justify-center bg-primary-fixed rounded-lg text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="lock_open" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+</div>
+<div class="flex-grow">
+<p class="font-label-lg text-label-lg text-on-surface">🔒 Modo Hardcore: Sin escape</p>
+<p class="text-[12px] text-on-surface-variant/70">Bloqueo de hardware total durante sesiones críticas.</p>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="w-full mt-auto">
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-bold py-4 rounded-lg text-headline-md hover:bg-primary-fixed-dim active:scale-95 transition-all shadow-[0_0_20px_rgba(195,244,0,0.3)] mb-4">
+                    <a href="pasarela_pagos.html">Suscribirme por S/ 12.00 / mes</a>
+                </button>
+<div class="flex justify-center gap-6">
+<button class="text-label-md text-on-surface-variant underline decoration-outline-variant/50 hover:text-primary-fixed transition-colors">Términos</button>
+<button class="text-label-md text-on-surface-variant underline decoration-outline-variant/50 hover:text-primary-fixed transition-colors">Restaurar compra</button>
+<button class="text-label-md text-on-surface-variant underline decoration-outline-variant/50 hover:text-primary-fixed transition-colors">Privacidad</button>
+</div>
+</div>
+</div>
+<!-- Premium Image Mask -->
+<div class="absolute bottom-0 right-0 w-full h-1/4 opacity-10 pointer-events-none">
+<img alt="Premium Texture" class="w-full h-full object-cover grayscale" data-alt="A macro cinematic shot of high-end carbon fiber and brushed titanium surfaces reflecting cold, surgical neon yellow light. The atmosphere is industrial and ultra-luxurious, emphasizing technical precision and aggressive high-performance aesthetics. Deep blacks and sharp metallic highlights dominate the composition, creating a sense of elite power and focused discipline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2MHXFEz_Gd6EQ_4p-p8qxQ-JYzdrGIuK9F1iPPB0FSQ0efvm40FXh6_b_BO4MpB_Wpth-7qZsTk9bTzLwYITt4TuAxWp1C9Ji92MCzbLmOSDRbXdHEO4pPiOa3ik9uQd1Rcr8TfShtfFf4xkvn-r9FAXYt3Xtu8hPZLrnsEPmaC9UC1fm0G7DKMa54_LPKU1Pk3NncZrerP2ZDLygKDQka63RJ2PVnR0RXlX8upOZ8KUlv8_PvMzKNx1dY2BfyliL2pCyOM9YcZA">
+</div>
+<div class="premium-promo-footer w-full max-w-md mt-10 p-4 glass-card rounded-xl border-primary-fixed/30 bg-primary-fixed/5 text-center z-10">
+    <p class="font-label-md text-label-md text-primary-fixed tracking-widest uppercase">
+        CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL MODO HARDCORE
+    </p>
+</div></main>
+<!-- Bottom Navigation (Filtered: Should be suppressed on Paywall, but included here if considered top-level logic, however guidance says suppress on transactional. I will suppress as per mandate "Suppress on checkout/transactional screens") -->
+<script>
+        // Micro-interaction for the main button
+        const cta = document.querySelector('button');
+        cta.addEventListener('mousedown', () => {
+            cta.style.transform = 'scale(0.96)';
+        });
+        cta.addEventListener('mouseup', () => {
+            cta.style.transform = 'scale(1)';
+        });
+        
+        // Gentle cursor glow effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            // Logic for a subtle high-performance follow glow could go here
+            // But keeping it lightweight as requested.
+        });
+
+        // Navigation helper used by the close button
+        function goBackOrDashboard(){
+            try {
+                const stored = sessionStorage.getItem('returnTo');
+                if (stored) { sessionStorage.removeItem('returnTo'); window.location.href = stored; return; }
+                if (document.referrer) { window.location.href = document.referrer; return; }
+                if (history.length > 1) { history.back(); return; }
+            } catch (err) {}
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+ 
+
+</body></html>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+                document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+            }
+        } catch(e) {}
+    });
+    </script>

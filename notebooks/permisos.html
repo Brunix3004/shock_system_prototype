@@ -1,0 +1,276 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SHOCK_SYSTEM - Permisos Estrictos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121317;
+            color: #e3e2e7;
+            overflow-x: hidden;
+        }
+        .volt-glow {
+            box-shadow: 0 0 20px rgba(195, 244, 0, 0.15);
+        }
+        .brutalist-shadow {
+            box-shadow: 4px 4px 0px 0px #c3f400;
+        }
+        .friction-gradient {
+            background: linear-gradient(180deg, rgba(18, 19, 23, 0) 0%, rgba(195, 244, 0, 0.05) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top AppBar (from JSON guidance) -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 z-50 fixed top-0 bg-background border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-headline-md">bolt</span>
+<span class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed">SHOCK_SYSTEM</span>
+</div>
+
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-75"><a href="ajuste_personalidad.html">settings</a></button>
+</header>
+<main class="min-h-screen pt-24 px-margin-mobile flex flex-col items-center justify-center max-w-[600px] mx-auto pb-24">
+<!-- Header Section -->
+<section class="w-full mb-12 text-center md:text-left">
+<h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-primary-fixed mb-4">Dame el control.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Para que la <span class="text-primary-fixed font-bold italic">Terapia de Fricción</span> funcione, necesito monitorear tu pantalla y superponerme a tus apps.
+            </p>
+</section>
+<!-- Illustration / Visual Anchor -->
+<div class="w-full mb-12 relative">
+<div class="aspect-video w-full bg-surface-container-low border border-outline-variant/20 flex items-center justify-center overflow-hidden rounded-xl">
+<img alt="Control Schematic" class="opacity-40 grayscale contrast-125" data-alt="A highly detailed industrial technical schematic of a digital eye and neural networks rendered in neon Volt Yellow lines against a deep black background. The visual style is aggressive brutalist minimalism with sharp UI elements, grid patterns, and technical data readouts. High-contrast lighting creates a sense of authoritative precision and technological surveillance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU3MQ5BscqglRkRkcUJwyEGCqRcJyjDy3i78MdiHqA5sAWqAE5J4koeQnqCAUKTOjOE9Dut3zhdZNj8hP5ZVAwCKvtkhUHbubGRfcBbNZhyncroBvs20IWdDdXrBV7Rmoqqtsk_YWOZzv1g3p6gadmv3ZSpl8pviQ6lw12vHM24tCVBFno-iWTSxYQmaGaWwlKF_BWZhBBjkx81QoTAarEZlEmLhPgx9d5BZAGOj7bmLFc6bw2eWgb2E2V2zqn1R_l2h-f0H_MgH4">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[80px] text-primary-fixed animate-pulse" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+</div>
+</div>
+<!-- Permissions Bento-ish Layout -->
+<section class="w-full space-y-4 mb-16">
+<!-- Permission Card 1 -->
+<div class="bg-surface-container border border-outline-variant/20 p-6 flex items-center justify-between transition-all hover:bg-surface-container-high group">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-surface-container-highest rounded-lg text-primary-fixed">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-tertiary">Acceso a Tiempo de Uso</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">(Requerido)</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="perm-1" type="checkbox" value="">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</label>
+</div>
+<!-- Permission Card 2 -->
+<div class="bg-surface-container border border-outline-variant/20 p-6 flex items-center justify-between transition-all hover:bg-surface-container-high group">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-surface-container-highest rounded-lg text-primary-fixed">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-tertiary">Permiso de Superposición</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">(Requerido)</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="perm-2" type="checkbox" value="">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</label>
+</div>
+</section>
+<!-- Primary Action -->
+<div class="w-full">
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-headline-md text-headline-md py-5 rounded-lg active:scale-95 transition-transform duration-75 brutalist-shadow disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed" id="cta-button" disabled="">
+                Aceptar el reto
+            </button>
+<p class="mt-6 text-center font-label-md text-label-md text-outline tracking-widest uppercase">Protocolo de Disciplina v.3.2</p>
+</div>
+</main>
+<!-- Overlay "Friction Layer" (Hidden by default) -->
+<div class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-3xl hidden flex flex-col items-center justify-center p-margin-mobile" id="friction-overlay">
+<div class="text-center">
+<span class="material-symbols-outlined text-primary-fixed text-[120px] mb-8" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="font-headline-xl text-headline-xl text-white mb-4">¿Estás seguro?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto mb-12">
+                Estás a punto de ceder el control operativo. El sistema no será amable con tus distracciones.
+            </p>
+<button class="border-2 border-primary-fixed text-primary-fixed px-12 py-4 font-headline-md text-headline-md rounded hover:bg-primary-fixed hover:text-on-primary-fixed transition-all" onclick="hideOverlay()">
+                <a href="dashboard.html">Estoy Listo</a>
+            </button>
+</div>
+</div>
+<script>
+        const btn = document.getElementById('cta-button');
+        const overlay = document.getElementById('friction-overlay');
+        const p1 = document.getElementById('perm-1');
+        const p2 = document.getElementById('perm-2');
+
+        // Logic to enable button only when both are checked
+        function updateButtonState() {
+            if(p1.checked && p2.checked) {
+                btn.disabled = false;
+            } else {
+                btn.disabled = true;
+            }
+        }
+        
+        btn.disabled = true;
+        p1.addEventListener('change', updateButtonState);
+        p2.addEventListener('change', updateButtonState);
+
+        btn.addEventListener('click', () => {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        });
+
+        function hideOverlay() {
+            overlay.classList.remove('flex');
+            overlay.classList.add('hidden');
+            // Mock success feedback
+            btn.innerHTML = 'CONTROL TOTAL ACTIVADO';
+            btn.classList.remove('brutalist-shadow');
+            btn.classList.add('bg-outline-variant', 'text-on-surface-variant');
+        }
+
+        // Add some atmospheric micro-interactions
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            const container = document.querySelector('img');
+            if(container) {
+                container.style.transform = `translate(${x * 10}px, ${y * 10}px) scale(1.1)`;
+            }
+        });
+    </script>
+
+
+<footer class="premium-promo-footer fixed bottom-0 left-0 w-full bg-surface-container-lowest/90 backdrop-blur-md border-t border-primary-fixed/30 py-3 px-margin-mobile flex items-center justify-between z-50">
+    <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary-fixed animate-pulse" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+        <p class="font-label-md text-label-md text-on-surface tracking-wider">
+            CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL <span class="text-primary-fixed font-bold">MODO HARDCORE</span>
+        </p>
+    </div>
+    <button class="bg-primary-fixed text-on-primary-fixed px-4 py-1.5 rounded text-label-sm font-bold uppercase tracking-tighter hover:scale-105 transition-transform">
+        <a href="hacerte_premium.html">Mejorar</a>
+    </button>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    try {
+        if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+            document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+        }
+    } catch(e) {}
+});
+</script>
+</body></html>

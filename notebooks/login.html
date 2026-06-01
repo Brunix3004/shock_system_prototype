@@ -1,0 +1,229 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SHOCK_SYSTEM | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#161e00",
+                    "surface-container-highest": "#343539",
+                    "inverse-surface": "#e3e2e7",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-bright": "#38393d",
+                    "on-tertiary-fixed": "#410001",
+                    "on-surface-variant": "#c4c9ac",
+                    "secondary-fixed": "#e5e2e1",
+                    "surface-container-low": "#1a1b1f",
+                    "surface-dim": "#121317",
+                    "primary-fixed-dim": "#abd600",
+                    "primary-fixed": "#c3f400",
+                    "outline": "#8e9379",
+                    "on-secondary-container": "#b7b5b4",
+                    "tertiary": "#ffffff",
+                    "on-background": "#e3e2e7",
+                    "background": "#121317",
+                    "on-secondary": "#313030",
+                    "surface-container-high": "#292a2e",
+                    "surface-variant": "#343539",
+                    "on-primary-container": "#556d00",
+                    "secondary": "#c8c6c5",
+                    "on-primary": "#283500",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "surface-container-lowest": "#0d0e12",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#444933",
+                    "surface": "#121317",
+                    "primary": "#ffffff",
+                    "inverse-on-surface": "#2f3034",
+                    "on-tertiary-container": "#ca0a0f",
+                    "tertiary-fixed": "#ffdad5",
+                    "primary-container": "#c3f400",
+                    "surface-container": "#1e1f23",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#474746",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "inverse-primary": "#506600",
+                    "secondary-container": "#474746",
+                    "on-tertiary": "#690003",
+                    "tertiary-container": "#ffdad5",
+                    "surface-tint": "#abd600",
+                    "on-surface": "#e3e2e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "container-max-width": "1200px",
+                    "unit": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "code": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e3e2e7;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .friction-bg {
+            background: radial-gradient(circle at center, #1A1A1A 0%, #0A0A0A 100%);
+        }
+        .bolt-glow {
+            filter: drop-shadow(0 0 10px #c3f400);
+        }
+        .input-focus-effect:focus-within {
+            border-color: #c3f400;
+            box-shadow: 0 0 0 1px #c3f400;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="friction-bg min-h-screen flex flex-col items-center justify-center p-margin-mobile">
+<!-- Top Navigation Header (Internal Use Only, Small Logo) -->
+<header class="fixed top-0 left-0 w-full flex justify-center py-10 z-50">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-4xl bolt-glow" data-icon="bolt">bolt</span>
+<span class="text-label-md font-label-md tracking-[0.3em] text-outline">SHOCK_SYSTEM</span>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="w-full max-w-sm flex flex-col items-center gap-12 z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- Headline Section -->
+<div class="text-center space-y-2">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile md:text-headline-lg md:font-headline-lg text-on-background tracking-tight">
+                Bienvenido de nuevo.
+            </h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant uppercase tracking-widest opacity-60">
+                Identificación de usuario requerida
+            </p>
+</div>
+<!-- Form Section -->
+<form class="w-full space-y-6" onsubmit="event.preventDefault();">
+<div class="space-y-4">
+<!-- Email Field -->
+<div class="group">
+<label class="block text-label-md font-label-md text-outline mb-2 ml-1" for="email">EMAIL</label>
+<div class="relative flex items-center bg-surface-container-low border border-outline-variant/30 rounded-lg p-4 transition-all input-focus-effect">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-lg" data-icon="alternate_email">alternate_email</span>
+<input class="bg-transparent border-none p-0 w-full text-body-md font-body-md text-on-surface focus:ring-0 placeholder:text-on-surface-variant/30" id="email" placeholder="nombre@dominio.com" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="group">
+<label class="block text-label-md font-label-md text-outline mb-2 ml-1" for="password">PASSWORD</label>
+<div class="relative flex items-center bg-surface-container-low border border-outline-variant/30 rounded-lg p-4 transition-all input-focus-effect">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-lg" data-icon="lock">lock</span>
+<input class="bg-transparent border-none p-0 w-full text-body-md font-body-md text-on-surface focus:ring-0 placeholder:text-on-surface-variant/30" id="password" placeholder="••••••••" type="password">
+</div>
+</div>
+</div>
+<!-- Forgot Password -->
+<div class="flex justify-end px-1">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">
+                    ¿Olvidaste tu contraseña?
+                </a>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-5 rounded-lg font-bold text-label-lg tracking-widest active:scale-[0.98] transition-all hover:brightness-110 shadow-[0_4px_0_0_#556d00]">
+                <a href="configuracion.html">ENTRAR</a>
+            </button><button class="w-full flex items-center justify-center gap-2 border border-outline-variant/30 py-4 mt-4 rounded-lg hover:bg-surface-container-high transition-colors active:scale-[0.98]"><img alt="Google" class="w-5 h-5 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBGAT9ESCMqnu_1hMPn3RuD6BL9_jDOMY_6cwiSpMlzNanrpH-TdGosHkrwUXiTgygFa0Kp9loZPi_3b5LOHWHgLPmym7woHjxhTbr4Q00qqdGMitli_HPNc9Ky5K1QSxVBC_JzOLluNxTwmtrNjkhr_JY76XgoSylZVj0jUWqmhbh2WYX8SzyLDqHPj9d_0jYg3yLSHgCo9AT5aIxnTeIsYse_FxdRfZW9QnP-4LqsV7z4-aK2X5DOgKKDCPjQwkBa3do6FyQg8M"><span class="text-label-lg font-bold tracking-widest text-on-surface-variant uppercase">Continuar con Google</span></button>
+</form>
+<!-- Footer Footer (Social or Secondary) -->
+<div class="flex flex-col items-center gap-6 w-full">
+<div class="flex items-center w-full gap-4">
+<div class="h-[1px] bg-outline-variant/20 flex-grow"></div>
+<span class="text-label-md font-label-md text-outline/40">O ACCEDER CON</span>
+<div class="h-[1px] bg-outline-variant/20 flex-grow"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full">
+<button class="flex items-center justify-center gap-2 border border-outline-variant/30 py-3 rounded-lg hover:bg-surface-container-high transition-colors">
+<img alt="Google" class="w-5 h-5 grayscale" data-alt="A clean, minimalist representation of a global technology brand icon in grayscale, set against a dark, industrial tech-focused background. The lighting is harsh and direct, emphasizing the matte texture of the surface and the sharp corners of the UI element." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBGAT9ESCMqnu_1hMPn3RuD6BL9_jDOMY_6cwiSpMlzNanrpH-TdGosHkrwUXiTgygFa0Kp9loZPi_3b5LOHWHgLPmym7woHjxhTbr4Q00qqdGMitli_HPNc9Ky5K1QSxVBC_JzOLluNxTwmtrNjkhr_JY76XgoSylZVj0jUWqmhbh2WYX8SzyLDqHPj9d_0jYg3yLSHgCo9AT5aIxnTeIsYse_FxdRfZW9QnP-4LqsV7z4-aK2X5DOgKKDCPjQwkBa3do6FyQg8M">
+<span class="text-label-md font-label-md text-on-surface-variant">GOOGLE</span>
+</button>
+<button class="flex items-center justify-center gap-2 border border-outline-variant/30 py-3 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="fingerprint">fingerprint</span>
+<span class="text-label-md font-label-md text-on-surface-variant">BIOMETRÍA</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Background Atmospheric Elements -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-fixed/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[30%] h-[30%] bg-primary-fixed/5 rounded-full blur-[100px]"></div>
+<!-- Grid Pattern Overlay -->
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#8E8E93 1px, transparent 1px), linear-gradient(90deg, #8E8E93 1px, transparent 1px); background-size: 40px 40px;"></div>
+</div>
+<!-- Interaction Script -->
+<script>
+        // Simple logic for focus interaction
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('border-primary-fixed');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('border-primary-fixed');
+            });
+        });
+
+        // Button feedback
+        const btn = document.querySelector('button');
+        btn.addEventListener('mousedown', () => {
+            btn.style.boxShadow = "none";
+            btn.style.transform = "translateY(2px)";
+        });
+        btn.addEventListener('mouseup', () => {
+            btn.style.boxShadow = "0 4px 0 0 #556d00";
+            btn.style.transform = "translateY(0px)";
+        });
+    </script>
+
+
+</body></html>

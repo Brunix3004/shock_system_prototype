@@ -1,0 +1,298 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121317;
+        }
+        .friction-bg {
+            background: radial-gradient(circle at 50% 50%, #1a1b1f 0%, #0d0e12 100%);
+        }
+        .glow-effect {
+            box-shadow: 0 0 15px rgba(195, 244, 0, 0.1);
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background border-b border-outline-variant/20 flex justify-between items-center w-full px-margin-mobile h-16 z-50 sticky top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="bolt">bolt</span>
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed dark:text-primary-fixed">SHOCK_SYSTEM</h1>
+</div>
+<button class="text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-75">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Content: Friction Task Canvas -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile py-8 friction-bg">
+<div class="max-w-xl w-full flex flex-col items-center">
+<!-- Warning Header -->
+<div class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-none border-2 border-primary-fixed mb-6 animate-pulse">
+<span class="material-symbols-outlined text-primary-fixed text-4xl" data-icon="lock_open">lock_open</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-fixed mb-4">¿Quieres desbloquearlo ya?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mx-auto">
+                    Escribe la siguiente frase sin equivocarte para demostrar que estás consciente de tu error.
+                </p>
+</div>
+<!-- Reference Card -->
+<div class="w-full bg-surface-container-low border border-outline-variant/30 p-6 rounded-none mb-8 relative">
+<div class="absolute -top-3 left-6 px-2 bg-background border border-outline-variant/30 text-label-md font-label-md text-primary-fixed tracking-widest">
+                    MANDATORY_PHRASE
+                </div>
+<p class="font-headline-md text-headline-md leading-relaxed text-on-background select-none" id="phraseToCopy">
+                    Soy consciente de que estoy perdiendo mi tiempo y perjudicando mi futuro por ver videos que olvidaré en 5 minutos.
+                </p>
+</div>
+<!-- Input Area -->
+<div class="w-full space-y-4">
+<div class="relative">
+<textarea autocomplete="off" class="w-full h-40 bg-surface-container-lowest border-2 border-outline-variant/20 focus:border-primary-fixed focus:ring-0 text-on-background font-body-lg text-body-lg p-6 rounded-none transition-all resize-none" id="frictionInput" placeholder="Comienza a escribir aquí..." spellcheck="false"></textarea>
+<div class="absolute bottom-4 right-4 text-label-md font-label-md opacity-50 flex items-center gap-2" id="statusIndicator">
+<span id="charCount" class="">0/109</span>
+<span class="material-symbols-outlined text-sm" data-icon="pending" id="matchStatus">pending</span>
+</div>
+</div>
+<!-- Validation Button -->
+<button class="w-full h-16 flex items-center justify-center font-label-lg text-label-lg bg-surface-container-highest text-on-surface-variant opacity-50 cursor-not-allowed transition-all active:scale-[0.98]" disabled="" id="validateBtn">
+<span class="mr-2">VALIDAR ACCESO</span>
+<span class="material-symbols-outlined" data-icon="key">key</span>
+</button>
+<!-- Way Out Button -->
+<a href="escape.html" class="w-full h-12 flex items-center justify-center font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant/30 hover:border-primary-fixed/50 hover:text-primary-fixed transition-all active:scale-[0.98] mt-2 duration-200">
+<span class="mr-2">SALIDA DE EMERGENCIA</span>
+<span class="material-symbols-outlined text-sm" data-icon="exit_to_app">exit_to_app</span>
+</a>
+</div>
+<!-- Friction Meta -->
+<div class="mt-12 flex gap-8 items-center justify-center opacity-40">
+<div class="flex flex-col items-center">
+<span class="text-label-md font-label-md text-primary-fixed">FRICTION_LEVEL</span>
+<span class="font-headline-md text-headline-md">88%</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col items-center">
+<span class="text-label-md font-label-md text-primary-fixed">SESSION_RANK</span>
+<span class="font-headline-md text-headline-md">PROCRASTINATOR</span>
+</div>
+</div>
+</div>
+</main><footer class="premium-promo-footer w-full border-t border-outline-variant/20 bg-surface-container-lowest py-6 px-margin-mobile mt-auto">
+  <div class="max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="font-label-md text-label-md text-on-surface-variant text-center sm:text-left">
+      CONSIGUE <span class="text-primary-fixed font-bold tracking-wider">PREMIUM</span> PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL MODO <span class="text-primary-fixed">HARDCORE</span>
+    </p>
+    <button class="whitespace-nowrap px-6 py-2 bg-primary-fixed/10 border border-primary-fixed text-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-95 duration-150">
+      MEJORAR AHORA
+    </button>
+  </div>
+</footer>
+<!-- Success Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-[100] bg-background/90 backdrop-blur-xl flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-500" id="successOverlay">
+<div class="p-12 border-4 border-primary-fixed max-w-md text-center bg-background">
+<span class="material-symbols-outlined text-primary-fixed text-6xl mb-6" data-icon="check_circle">check_circle</span>
+<h3 class="font-headline-xl text-headline-xl text-primary-fixed mb-4">CONSCIENCIA CONFIRMADA</h3>
+<p class="font-body-lg text-body-lg text-on-background mb-8">El bloqueo se ha levantado temporalmente. No desperdicies esta oportunidad.</p>
+                <button class="bg-primary-fixed text-on-primary-fixed px-10 py-4 font-label-lg text-label-lg font-bold rounded-none hover:bg-primary-fixed-dim transition-colors" onclick="goBackOrDashboard()">
+                <a href="dashboard.html">VOLVER</a>
+            </button>
+</div>
+</div>
+<script>
+        const targetPhrase = "Soy consciente de que estoy perdiendo mi tiempo y perjudicando mi futuro por ver videos que olvidaré en 5 minutos.";
+        const textarea = document.getElementById('frictionInput');
+        const validateBtn = document.getElementById('validateBtn');
+        const charCount = document.getElementById('charCount');
+        const matchStatus = document.getElementById('matchStatus');
+        const successOverlay = document.getElementById('successOverlay');
+
+        textarea.addEventListener('input', (e) => {
+            const currentText = e.target.value;
+            charCount.textContent = `${currentText.length}/${targetPhrase.length}`;
+
+            // Visual feedback on the textarea border
+            if (currentText === "") {
+                textarea.style.borderColor = "rgba(68, 73, 51, 0.2)";
+                matchStatus.textContent = "pending";
+                matchStatus.style.color = "inherit";
+            } else if (targetPhrase.startsWith(currentText)) {
+                textarea.style.borderColor = "#c3f400"; // primary-fixed
+                matchStatus.textContent = "check";
+                matchStatus.style.color = "#c3f400";
+            } else {
+                textarea.style.borderColor = "#ffb4ab"; // error
+                matchStatus.textContent = "close";
+                matchStatus.style.color = "#ffb4ab";
+            }
+
+            // Enable/Disable validation button
+            if (currentText === targetPhrase) {
+                validateBtn.disabled = false;
+                validateBtn.classList.remove('bg-surface-container-highest', 'text-on-surface-variant', 'opacity-50', 'cursor-not-allowed');
+                validateBtn.classList.add('bg-primary-fixed', 'text-on-primary-fixed', 'opacity-100', 'cursor-pointer', 'shadow-[0_0_20px_rgba(195,244,0,0.3)]');
+            } else {
+                validateBtn.disabled = true;
+                validateBtn.classList.add('bg-surface-container-highest', 'text-on-surface-variant', 'opacity-50', 'cursor-not-allowed');
+                validateBtn.classList.remove('bg-primary-fixed', 'text-on-primary-fixed', 'opacity-100', 'cursor-pointer', 'shadow-[0_0_20px_rgba(195,244,0,0.3)]');
+            }
+        });
+
+        validateBtn.addEventListener('click', () => {
+            if (!validateBtn.disabled) {
+                successOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    successOverlay.classList.remove('opacity-0');
+                    successOverlay.classList.add('opacity-100');
+                }, 10);
+            }
+        });
+
+        // Prevent pasting to ensure the user actually types
+        textarea.addEventListener('paste', (e) => {
+            e.preventDefault();
+            alert("No se permite pegar texto. Debes escribir la frase conscientemente.");
+        });
+    </script>
+
+    <script>
+        function goBackOrDashboard(){
+            try {
+                // prefer history back when available
+                if (history.length > 1) { history.back(); return; }
+                // check several potential stored return keys
+                const stored = sessionStorage.getItem('returnTo') || sessionStorage.getItem('return_to') || sessionStorage.getItem('returnUrl') || sessionStorage.getItem('return');
+                if (stored) { try { sessionStorage.removeItem('returnTo'); sessionStorage.removeItem('return_to'); sessionStorage.removeItem('returnUrl'); sessionStorage.removeItem('return'); } catch(e){} window.location.href = stored; return; }
+                if (document.referrer && document.referrer !== location.href) { window.location.href = document.referrer; return; }
+            } catch(e) {}
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+
+</body></html>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+                document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+            }
+        } catch(e) {}
+    });
+    </script>

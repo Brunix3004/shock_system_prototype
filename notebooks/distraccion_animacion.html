@@ -1,0 +1,295 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SHOCK_SYSTEM - DISTRACTION_DETECTED</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem", 
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .animate-pulse-red {
+            animation: pulse-red 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .scanline-effect {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(204, 255, 0, 0.2);
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+            animation: scanline 3s linear infinite;
+        }
+        .distraction-gradient {
+            background: linear-gradient(180deg, rgba(147, 0, 10, 0.4) 0%, rgba(10, 10, 10, 0.8) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background overflow-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Instagram Interface (Heavily Blurred Background) -->
+<div class="fixed inset-0 z-0 grayscale blur-[40px] opacity-40 pointer-events-none scale-110">
+<!-- Mock Instagram Feed -->
+<div class="max-w-md mx-auto p-4 flex flex-col gap-8">
+<div class="flex justify-between items-center py-4 border-b border-white/20">
+<div class="w-24 h-6 bg-white/20 rounded"></div>
+<div class="flex gap-4">
+<div class="w-6 h-6 bg-white/20 rounded-full"></div>
+<div class="w-6 h-6 bg-white/20 rounded-full"></div>
+</div>
+</div>
+<!-- Mock Stories -->
+<div class="flex gap-4 overflow-hidden">
+<div class="flex-shrink-0 w-16 h-16 rounded-full border-2 border-white/30 p-1">
+<div class="w-full h-full bg-white/20 rounded-full"></div>
+</div>
+<div class="flex-shrink-0 w-16 h-16 rounded-full border-2 border-white/30 p-1">
+<div class="w-full h-full bg-white/20 rounded-full"></div>
+</div>
+<div class="flex-shrink-0 w-16 h-16 rounded-full border-2 border-white/30 p-1">
+<div class="w-full h-full bg-white/20 rounded-full"></div>
+</div>
+</div>
+<!-- Mock Post -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-white/20 rounded-full"></div>
+<div class="w-24 h-4 bg-white/20 rounded"></div>
+</div>
+<div class="w-full aspect-square bg-white/10 rounded-lg"></div>
+<div class="flex gap-3">
+<div class="w-6 h-6 bg-white/20 rounded"></div>
+<div class="w-6 h-6 bg-white/20 rounded"></div>
+<div class="w-6 h-6 bg-white/20 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Red Friction Layer -->
+<div class="fixed inset-0 z-10 distraction-gradient backdrop-blur-md"></div>
+<!-- Scanline Effect -->
+<div class="fixed inset-0 z-20 pointer-events-none overflow-hidden">
+<div class="scanline-effect"></div>
+</div>
+<!-- Distraction Message Content -->
+<main class="relative z-30 flex flex-col items-center justify-center min-h-screen px-margin-mobile text-center">
+<!-- Warning Icon Cluster -->
+<div class="relative mb-12">
+<div class="absolute inset-0 bg-on-tertiary-container blur-3xl opacity-30 animate-pulse-red"></div>
+<div class="relative flex items-center justify-center w-32 h-32 border-4 border-on-tertiary-container rounded-none bg-surface-container-lowest animate-pulse-red">
+<span class="material-symbols-outlined text-on-tertiary-container !text-7xl font-bold" style="font-variation-settings: 'FILL' 1;">
+                    warning
+                </span>
+</div>
+</div>
+<!-- Terminal Error Text -->
+<div class="space-y-4 max-w-lg">
+<h1 class="font-headline-xl text-headline-xl text-on-tertiary-container tracking-tighter uppercase" style="transform: translate(1.97081px, -1.85532px);">
+                DISTRACTION<div>DETECTED
+            </div></h1>
+<p class="font-body-lg text-body-lg text-error leading-relaxed max-w-sm mx-auto">
+                Unauthorized dopamine loop initiated. SHOCK_SYSTEM has intervened to preserve focus integrity.
+            </p>
+</div>
+<!-- Status Grid (Technical details) -->
+<div class="mt-12 grid grid-cols-2 gap-4 w-full max-w-xs">
+<div class="p-3 border border-outline-variant/30 bg-surface-container-lowest/50 backdrop-blur-sm">
+<p class="font-label-md text-label-md text-outline-variant uppercase mb-1">Source</p>
+<p class="font-body-sm text-body-sm text-on-surface truncate" id="app-source">INSTA_APP</p>
+</div>
+<div class="p-3 border border-outline-variant/30 bg-surface-container-lowest/50 backdrop-blur-sm">
+<p class="font-label-md text-label-md text-outline-variant uppercase mb-1">Violation</p>
+<p class="font-body-sm text-body-sm text-on-surface truncate">DOPAM_LOOP</p>
+</div>
+<div class="p-3 border border-outline-variant/30 bg-surface-container-lowest/50 backdrop-blur-sm col-span-2">
+<p class="font-label-md text-label-md text-outline-variant uppercase mb-1">System State</p>
+<div class="flex items-center gap-2">
+<div class="h-2 flex-grow bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-[88%] animate-[pulse_1s_infinite]"></div>
+</div>
+<span class="font-label-md text-label-md text-on-tertiary-container">88%_FRICTION</span>
+</div>
+</div>
+</div>
+<!-- Footer Visual (No buttons as per instructions) -->
+<div class="mt-16 flex flex-col items-center gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed text-xl animate-spin">sync</span>
+<p class="font-code text-code text-primary-fixed tracking-widest uppercase">
+                    Rerouting energy to frontal cortex...
+                </p>
+</div>
+<div class="h-[1px] w-48 bg-gradient-to-r from-transparent via-primary-fixed/50 to-transparent"></div>
+</div>
+</main>
+<!-- Visual Only Shell (Suppressed Navigation Labels, only structural hints) -->
+<header class="fixed top-0 left-0 w-full h-16 px-margin-mobile flex justify-between items-center z-50 border-b border-on-tertiary-container/20 bg-background/80 backdrop-blur-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container">bolt</span>
+<span class="font-headline-md text-headline-md font-black tracking-tighter text-on-tertiary-container">SHOCK_SYSTEM</span>
+</div>
+<span class="material-symbols-outlined text-on-tertiary-container">lock_reset</span>
+</header>
+<div class="premium-promo-footer fixed bottom-20 left-0 w-full p-4 z-40">
+    <div class="max-w-md mx-auto bg-surface-container-highest/80 backdrop-blur-md border border-primary-fixed/30 rounded-lg p-4 flex items-center justify-between shadow-[0_0_15px_rgba(195,244,0,0.1)]">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary-fixed animate-pulse">workspace_premium</span>
+            <p class="font-label-lg text-label-md text-primary-fixed uppercase tracking-wider">
+                CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL MODO HARDCORE
+            </p>
+        </div>
+        <span class="material-symbols-outlined text-primary-fixed">chevron_right</span>
+    </div>
+</div><footer class="fixed bottom-0 left-0 w-full h-20 px-margin-mobile flex justify-around items-center z-50 bg-surface-container-lowest/90 backdrop-blur-md border-t border-on-tertiary-container/10">
+<div class="w-12 h-1 bg-on-tertiary-container/30 rounded-full"></div>
+</footer>
+<script>
+        // Get app parameter from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const appName = urlParams.get('app');
+        
+        // Update the source display if app parameter exists
+        if (appName) {
+            document.getElementById('app-source').textContent = appName.toUpperCase();
+        }
+
+        // Micro-interaction: Random "Glitch" effect on the text
+        const title = document.querySelector('h1');
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                title.style.transform = `translate(${Math.random() * 4 - 2}px, ${Math.random() * 4 - 2}px)`;
+                setTimeout(() => {
+                    title.style.transform = 'translate(0, 0)';
+                }, 50);
+            }
+        }, 100);
+
+        // Auto-redirect to mensaje_post_deteccion.html after 5 seconds
+        setTimeout(() => {
+            // Pass the app parameter to the next page
+            const appParam = appName ? '?app=' + encodeURIComponent(appName) : '';
+            location.href = 'mensaje_post_deteccion.html' + appParam;
+        }, 5000);
+        
+        console.log("SHOCK_SYSTEM: Distraction detected. Monitoring recovery state.");
+    </script>
+
+
+
+
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    try {
+        if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+            document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+        }
+    } catch(e) {}
+});
+</script>
+</body></html>

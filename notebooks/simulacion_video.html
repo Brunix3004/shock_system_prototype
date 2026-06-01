@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#161e00",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "background": "#121317",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "on-secondary-fixed-variant": "#474746",
+                    "inverse-primary": "#506600",
+                    "tertiary": "#ffffff",
+                    "error-container": "#93000a",
+                    "primary": "#ffffff",
+                    "on-primary": "#283500",
+                    "surface-variant": "#343539",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-background": "#e3e2e7",
+                    "on-surface-variant": "#c4c9ac",
+                    "surface-container-highest": "#343539",
+                    "surface-dim": "#121317",
+                    "secondary-fixed": "#e5e2e1",
+                    "tertiary-container": "#ffdad5",
+                    "on-secondary": "#313030",
+                    "inverse-on-surface": "#2f3034",
+                    "surface-tint": "#abd600",
+                    "secondary-container": "#474746",
+                    "on-primary-container": "#556d00",
+                    "on-tertiary-container": "#ca0a0f",
+                    "tertiary-fixed": "#ffdad5",
+                    "surface-container-low": "#1a1b1f",
+                    "primary-fixed-dim": "#abd600",
+                    "surface-container-high": "#292a2e",
+                    "on-tertiary-fixed": "#410001",
+                    "surface-container-lowest": "#0d0e12",
+                    "surface": "#121317",
+                    "surface-bright": "#38393d",
+                    "on-tertiary": "#690003",
+                    "primary-container": "#c3f400",
+                    "on-surface": "#e3e2e7",
+                    "primary-fixed": "#c3f400",
+                    "inverse-surface": "#e3e2e7",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "surface-container": "#1e1f23",
+                    "secondary": "#c8c6c5",
+                    "outline-variant": "#444933",
+                    "on-error": "#690005",
+                    "outline": "#8e9379",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#b7b5b4",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "container-max-width": "1200px",
+                    "unit": "8px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "code": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            animation: fillProgress 30s linear forwards;
+        }
+        @keyframes fillProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .timer-glow {
+            box-shadow: 0 0 15px #c3f400;
+        }
+        .video-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 40%, rgba(18, 19, 23, 0.9) 100%);
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col overflow-hidden">
+<!-- Status Bar Simulation -->
+<div class="w-full px-4 py-2 flex justify-between items-center text-[10px] font-bold tracking-widest opacity-60">
+<div class="flex items-center gap-1">
+<span>VOLT_NET</span>
+<span class="material-symbols-outlined !text-[12px]">signal_cellular_4_bar</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2">14:02</div>
+<div class="flex items-center gap-1">
+<span>88%</span>
+<span class="material-symbols-outlined !text-[12px]">battery_charging_full</span>
+</div>
+</div>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">bolt</span>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary-fixed tracking-tighter">ESCENA DE ESCAPE</h1>
+</div>
+<button class="opacity-20 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-secondary">lock</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-gutter relative">
+<!-- Video Player Area -->
+<div class="video-container relative w-full aspect-video bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center overflow-hidden rounded-lg">
+<!-- Ad Content Mockup -->
+<img class="w-full h-full object-cover opacity-40 grayscale-[0.5]" data-alt="A cinematic, high-contrast shot of a sleek luxury sports car speeding through a futuristic neon-lit tunnel at night. The lighting is aggressive with sharp highlights of electric lime and deep shadows. The visual represents an invasive luxury advertisement, feeling highly polished and seductive yet trapped within a dark, industrial digital interface. The overall mood is claustrophobic and high-voltage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlIzShPSEBCOY0Os4kCmVfGz8DWfbc_FQw1TeabMRxYyPGhCw9CbMiIzTi7M1J0cFGKz1U1zIDyQgOlHOWLguFrAUXiZvTnyW5FOXRv-7T89Mqx4ZbwHAldtMIJHalM0pk6tkHwNJRUjCFuopdXyGKwY2q1oGrXY0CBnZfYwbh3IcU8zKpRnZEOYHAkxvvUYgx8pxHqoeKTWMA2FmnJ-BmhqvQDeu5CGGGs8vflAKbHA5rXjjlmSab6CVUAHwATrD_N3QFg5Qz_o0"/>
+<!-- Countdown Overlay -->
+<div class="absolute z-10 flex flex-col items-center">
+<div class="w-24 h-24 rounded-full border-4 border-primary-fixed flex items-center justify-center bg-background/80 timer-glow">
+<span class="font-headline-lg text-primary-fixed" id="countdown">30s</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="absolute bottom-0 left-0 w-full h-2 bg-surface-variant">
+<div class="progress-bar-fill h-full bg-primary-fixed"></div>
+</div>
+</div>
+<!-- Guilt Message -->
+<div class="mt-8 text-center px-4 max-w-sm">
+<p class="font-label-md text-label-md text-secondary uppercase tracking-[0.2em] leading-relaxed">
+                Tu disciplina está siendo intercambiada por 30 segundos de publicidad invasiva. <span class="text-on-background">Disfruta tu cobardía.</span>
+</p>
+</div>
+</main>
+<!-- Action Area (Bottom Fixed) -->
+<footer class="p-gutter pb-10">
+<!-- Unlock button disabled until video ends -->
+<button id="unlockBtn" class="w-full py-4 bg-secondary-container text-on-secondary-container font-label-lg text-label-lg uppercase tracking-widest rounded-sm border border-outline-variant/20 opacity-50 cursor-not-allowed flex items-center justify-center gap-3" disabled="" aria-disabled="true">
+    <span class="material-symbols-outlined !text-[18px]">lock_clock</span>
+    <a href="resumen_sesion.html">DESBLOQUEAR (Espera a que termine el video)</a>
+</button>
+<div class="mt-4 flex justify-center">
+    <div class="h-1 w-32 bg-surface-container-highest rounded-full overflow-hidden">
+        <div id="progressFill" class="h-full bg-primary-fixed/20 w-1/3"></div>
+    </div>
+</div>
+</footer>
+<!-- Scripts for micro-interactions -->
+<script>
+        let timeLeft = 30;
+        const countdownElement = document.getElementById('countdown');
+        
+        const unlockBtn = document.getElementById('unlockBtn');
+        const progressFill = document.getElementById('progressFill');
+
+        const timer = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                countdownElement.innerText = "0s";
+                // Ensure progress fills fully
+                if (progressFill) progressFill.style.width = '100%';
+                // Enable and restyle the unlock button
+                if (unlockBtn) {
+                    unlockBtn.disabled = false;
+                    unlockBtn.removeAttribute('aria-disabled');
+                    unlockBtn.classList.remove('opacity-50','cursor-not-allowed','bg-secondary-container','text-on-secondary-container','border-outline-variant/20');
+                    unlockBtn.classList.add('bg-primary-fixed','text-on-primary-fixed','font-bold','shadow-[0_6px_20px_rgba(195,244,0,0.15)]','scale-100');
+                    unlockBtn.classList.add('animate-pulse');
+                    // Make click navigate
+                    unlockBtn.addEventListener('click', () => {
+                        goBackOrDashboard();
+                    });
+                }
+                return;
+            }
+            timeLeft -= 1;
+            countdownElement.innerText = timeLeft + "s";
+            // update progress proportionaly (assuming 30s total)
+            const pct = Math.max(0, Math.min(100, Math.round(((30 - timeLeft) / 30) * 100)));
+            if (progressFill) progressFill.style.width = pct + '%';
+            
+            // Subtle flicker effect on the circle when time is low
+            if (timeLeft < 5) {
+                countdownElement.parentElement.classList.add('animate-pulse');
+            }
+        }, 1000);
+
+        // Visual glitch effect simulation
+        setInterval(() => {
+            const video = document.querySelector('.video-container');
+            if (Math.random() > 0.95) {
+                video.style.transform = `translateX(${Math.random() * 2 - 1}px)`;
+                setTimeout(() => video.style.transform = 'none', 50);
+            }
+        }, 100);
+    </script>
+<script>
+    function goBackOrDashboard(){
+        try {
+            if (history.length > 1) { history.back(); return; }
+            const stored = sessionStorage.getItem('returnTo') || sessionStorage.getItem('return_to') || sessionStorage.getItem('returnUrl') || sessionStorage.getItem('return');
+            if (stored) { try { sessionStorage.removeItem('returnTo'); sessionStorage.removeItem('return_to'); sessionStorage.removeItem('returnUrl'); sessionStorage.removeItem('return'); } catch(e){} window.location.href = stored; return; }
+            if (document.referrer && document.referrer !== location.href) { window.location.href = document.referrer; return; }
+        } catch(e) {}
+        window.location.href = 'dashboard.html';
+    }
+</script>
+</body></html>

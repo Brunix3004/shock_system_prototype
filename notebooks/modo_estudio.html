@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #e3e2e7;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timer-glow {
+            text-shadow: 0 0 40px rgba(195, 244, 0, 0.15);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(195, 244, 0, 0.03);
+            position: absolute;
+            animation: move-scanline 8s linear infinite;
+        }
+        @keyframes move-scanline {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-highest": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#38393d",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-dim": "#121317",
+                        "primary-fixed-dim": "#abd600",
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary": "#ffffff",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "on-secondary": "#313030",
+                        "surface-container-high": "#292a2e",
+                        "surface-variant": "#343539",
+                        "on-primary-container": "#556d00",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "surface": "#121317",
+                        "primary": "#ffffff",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary-container": "#ca0a0f",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-container": "#c3f400",
+                        "surface-container": "#1e1f23",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "inverse-primary": "#506600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#690003",
+                        "tertiary-container": "#ffdad5",
+                        "surface-tint": "#abd600",
+                        "on-surface": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background flex flex-col min-h-screen">
+<!-- Atmospheric Overlay -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="scanline"></div>
+</div>
+<!-- Top App Bar (Suppressing global shell for task-focused context) -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 z-50 border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-headline-md text-headline-md font-black tracking-tighter text-primary-fixed">SHOCK_SYSTEM</span>
+</div>
+<div class="flex items-center">
+<span class="text-label-md font-label-md text-on-surface-variant tracking-widest">FOCUS_MODE::ACTIVE</span>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-start pt-10 p-margin-mobile relative">
+<!-- Center Focus Area -->
+<div class="flex flex-col items-center gap-unit">
+<!-- State Indicator -->
+<div class="mb-4 flex items-center gap-2 px-3 py-1 border border-primary-fixed/30 rounded-full bg-primary-fixed/5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-fixed"></span>
+</span>
+<span class="text-label-md font-label-md text-primary-fixed tracking-[0.2em]">SISTEMA BLOQUEADO</span>
+</div>
+<!-- Giant Countdown Timer -->
+<h1 class="text-[120px] md:text-[200px] leading-none font-black tracking-tighter text-on-background timer-glow" id="timer">32:56</h1>
+<!-- Threat/Warning Text -->
+<div class="mt-8 text-center">
+<p class="text-headline-md font-headline-md text-on-surface-variant uppercase tracking-widest opacity-80">
+                    Te estoy vigilando. No abras nada.
+                </p>
+<p class="text-body-sm font-body-sm text-outline mt-2 tracking-tighter">
+                    Cualquier distracción detectada aumentará la duración de la sesión.
+                </p>
+</div>
+</div>
+<!-- Productivity Progress (Industrial Minimalist) -->
+<div class="absolute bottom-56 w-full max-w-xs px-margin-mobile">
+<div class="flex justify-between mb-2">
+<span class="text-label-md font-label-md text-outline">SESSION_PROGRESS</span>
+<span class="text-label-md font-label-md text-primary-fixed">12%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-none overflow-hidden border border-outline-variant/10">
+<div class="h-full bg-primary-fixed w-[12%] transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Resignation Action -->
+<div class="absolute bottom-28 flex flex-col items-center gap-4 z-40">
+<button class="group flex items-center gap-2 px-6 py-2 bg-transparent border border-outline-variant/30 text-outline-variant hover:border-error hover:text-error transition-all duration-300" onclick="triggerFriction()">
+<span class="material-symbols-outlined text-sm group-hover:animate-pulse">close</span>
+<span class="text-label-lg font-label-lg uppercase tracking-widest">Rendirme y salir</span>
+</button>
+<a href="home_page.html" class="inline-flex items-center justify-center px-6 py-2 bg-primary-fixed text-on-primary-fixed font-bold uppercase tracking-widest transition hover:bg-primary-fixed/90">
+<span class="text-label-md font-label-md">Ir a Home</span>
+</a>
+</div>
+<div class="premium-promo-footer fixed bottom-4 w-full flex justify-center px-margin-mobile z-30">
+    <div class="flex items-center gap-3 px-4 py-2 bg-primary-fixed/10 border border-primary-fixed/20 rounded-full backdrop-blur-sm cursor-pointer hover:bg-primary-fixed/20 transition-all duration-300">
+        <span class="material-symbols-outlined text-primary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+        <p class="text-[10px] md:text-label-md font-label-md text-primary-fixed uppercase tracking-widest">
+            <a href="hacerte_premium.html">CONSIGUE PREMIUM PARA ELIMINAR ESTE MENSAJE Y DESBLOQUEAR EL MODO HARDCORE</a>
+        </p>
+        <span class="material-symbols-outlined text-primary-fixed text-lg">chevron_right</span>
+    </div>
+</div>
+</main>
+<!-- Friction Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-[100] bg-background/80 backdrop-blur-2xl flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500" id="friction-layer">
+<div class="max-w-md text-center p-8 border-2 border-primary-fixed">
+<span class="material-symbols-outlined text-primary-fixed text-6xl mb-6" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="text-headline-xl font-headline-xl text-primary-fixed mb-4">¿DEBILIDAD?</h2>
+<p class="text-body-lg font-body-lg text-on-surface mb-8">
+                Salir ahora destruirá tu racha de 14 días y registrará este fallo en tu historial permanente. La disciplina es el único camino.
+            </p>
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-bold py-4 px-8 rounded-none hover:scale-[1.02] active:scale-95 transition-transform uppercase tracking-tighter" onclick="closeFriction()">
+                    Volver al trabajo (Elegir Éxito)
+                </button>
+<button class="w-full bg-transparent border border-error text-error py-2 px-8 rounded-none opacity-50 hover:opacity-100 transition-opacity text-label-md">
+                    CONFIRMAR DERROTA
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Simple Countdown Logic
+        let timeLeft = 45 * 60;
+        const timerDisplay = document.getElementById('timer');
+
+        const countdown = setInterval(() => {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerDisplay.textContent = "DONE";
+            } else {
+                timeLeft--;
+            }
+        }, 1000);
+
+        // Interaction Logic
+        function triggerFriction() {
+            const layer = document.getElementById('friction-layer');
+            layer.classList.remove('opacity-0', 'pointer-events-none');
+            layer.classList.add('opacity-100', 'pointer-events-auto');
+        }
+
+        function closeFriction() {
+            const layer = document.getElementById('friction-layer');
+            layer.classList.add('opacity-0', 'pointer-events-none');
+            layer.classList.remove('opacity-100', 'pointer-events-auto');
+        }
+
+        // Random glitch effect on timer
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                timerDisplay.classList.add('skew-x-12', 'opacity-50');
+                setTimeout(() => {
+                    timerDisplay.classList.remove('skew-x-12', 'opacity-50');
+                }, 50);
+            }
+        }, 2000);
+    </script>
+
+
+</body></html>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            if (sessionStorage.getItem('hidePremiumFooter') === 'true') {
+                document.querySelectorAll('.premium-promo-footer, #premium-promo-footer').forEach(el => el.remove());
+            }
+        } catch(e) {}
+    });
+    </script>
